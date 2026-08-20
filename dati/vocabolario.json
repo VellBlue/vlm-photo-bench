@@ -1,0 +1,51 @@
+{
+ "nota": "Dieci tag scritti guardando le dodici foto, non prima. Ogni tag e' una domanda separata a risposta si/no: spuntare una lista sola e' instabile (0,51), una domanda per tag no (1,00). Se davanti a un disaccordo bisogna fermarsi a pensare se il tag si applica, il tag e' scritto male e va riscritto — non e' un errore del modello. I tag riscritti in v1 sono 'ombra' e 'silhouette'; la v0 resta in vocabolario.v0.json perché il confronto fra le due versioni è esso stesso un risultato.",
+ "tag": [
+  {
+   "id": "esterno",
+   "domanda": "Il punto di ripresa e' all'aperto?",
+   "perche": "Definito dalla posizione della macchina, non del soggetto: fotografare l'esterno da dentro una stanza e' 'no'. Senza questa precisazione il tag era ambiguo su due foto."
+  },
+  {
+   "id": "notte",
+   "domanda": "La scena e' notturna, cioe' senza luce diurna?"
+  },
+  {
+   "id": "persone",
+   "domanda": "C'e' almeno una persona, anche piccola o parziale?"
+  },
+  {
+   "id": "molte",
+   "domanda": "Ci sono piu' di cinque persone?",
+   "perche": "Il conteggio esatto e' fuori portata per un modello piccolo. La soglia si verifica."
+  },
+  {
+   "id": "mono",
+   "domanda": "L'immagine e' monocromatica, cioe' in bianco e nero o virata in un solo colore?",
+   "perche": "Prima era 'bianco e nero' e su una foto virata seppia esitavo io. Riscritto."
+  },
+  {
+   "id": "silhouette",
+   "domanda": "Il soggetto principale è scuro e privo di dettaglio interno, con la luce che gli sta dietro?",
+   "perche": "v0 diceva 'controluce e ridotto a sagoma'. Due condizioni in una, e sulle mezze sagome — soggetto scuro ma con qualche dettaglio — l'annotatore esitava. Le due condizioni ora sono esplicite."
+  },
+  {
+   "id": "volto",
+   "domanda": "Si distinguono i tratti di almeno un volto?"
+  },
+  {
+   "id": "sorgente",
+   "domanda": "Si vede dentro l'inquadratura una sorgente di luce: sole, lampada, finestra o porta illuminata?"
+  },
+  {
+   "id": "mare",
+   "domanda": "Si vede il mare?"
+  },
+  {
+   "id": "ombra",
+   "domanda": "Il fondo della scena è nero, senza dettaglio leggibile?",
+   "perche": "v0 chiedeva se più della metà dell'inquadratura fosse in ombra profonda. Una stima di area a occhio: nel pilota del 17 ago 2026 l'annotatore ha risposto 'incerto' su tre foto su dodici, e i due modelli facevano 7/12 entrambi. Non era il modello, era la domanda. Riscritta come proprietà qualitativa e verificabile."
+  }
+ ],
+ "versione": "v1 — 17 ago 2026, dopo il pilota su 12 foto"
+}

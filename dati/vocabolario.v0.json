@@ -1,0 +1,18 @@
+{
+  "nota": "Dieci tag scritti guardando le dodici foto, non prima. Ogni tag e' una domanda separata a risposta si/no: spuntare una lista sola e' instabile (0,51), una domanda per tag no (1,00). Se davanti a un disaccordo bisogna fermarsi a pensare se il tag si applica, il tag e' scritto male e va riscritto — non e' un errore del modello.",
+  "tag": [
+    { "id": "esterno",   "domanda": "Il punto di ripresa e' all'aperto?",
+      "perche": "Definito dalla posizione della macchina, non del soggetto: fotografare l'esterno da dentro una stanza e' 'no'. Senza questa precisazione il tag era ambiguo su due foto." },
+    { "id": "notte",     "domanda": "La scena e' notturna, cioe' senza luce diurna?" },
+    { "id": "persone",   "domanda": "C'e' almeno una persona, anche piccola o parziale?" },
+    { "id": "molte",     "domanda": "Ci sono piu' di cinque persone?",
+      "perche": "Il conteggio esatto e' fuori portata per un modello piccolo. La soglia si verifica." },
+    { "id": "mono",      "domanda": "L'immagine e' monocromatica, cioe' in bianco e nero o virata in un solo colore?",
+      "perche": "Prima era 'bianco e nero' e su una foto virata seppia esitavo io. Riscritto." },
+    { "id": "silhouette","domanda": "Il soggetto principale e' controluce e ridotto a sagoma, senza dettaglio interno?" },
+    { "id": "volto",     "domanda": "Si distinguono i tratti di almeno un volto?" },
+    { "id": "sorgente",  "domanda": "Si vede dentro l'inquadratura una sorgente di luce: sole, lampada, finestra o porta illuminata?" },
+    { "id": "mare",      "domanda": "Si vede il mare?" },
+    { "id": "ombra",     "domanda": "Piu' della meta' dell'inquadratura e' in ombra profonda, quasi nera?" }
+  ]
+}

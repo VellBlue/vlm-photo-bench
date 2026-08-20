@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e0e11">
+<title>Banco di prova — annota</title>
+<style>
+  /* Stessa lingua visiva della dashboard, ma pagina a sé: quando il benchmark
+     si pubblica, questo file parte insieme ai dati. */
+  :root {
+    --bg:#0e0e11; --fg:#ececf1; --dim:#a9a9b4; --faint:#6f6f7c; --line:#26262e;
+    --panel:#17171b; --acc:#8b87f5; --si:#5fbf7f; --no:#ef6461; --forse:#d9a441;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg:#fbfbfc; --fg:#17171a; --dim:#55555f; --faint:#8a8a95;
+      --line:#e2e2e8; --panel:#fff;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin:0; background:var(--bg); color:var(--fg);
+    font:16px/1.5 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    padding-bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+  header {
+    position:sticky; top:0; z-index:5; background:var(--bg);
+    border-bottom:1px solid var(--line); padding:10px 14px;
+    display:flex; align-items:center; gap:10px;
+  }
+  header b { font-size:15px; font-weight:600; }
+  header .quante { color:var(--faint); font-size:13px; margin-left:auto;
+                   font-variant-numeric:tabular-nums; }
+  #barra { height:2px; background:var(--acc); width:0; transition:width .2s; }
+
+  /* La foto sta sopra, grande: si annota guardando, non ricordando. */
+  #foto { width:100%; max-height:46vh; object-fit:contain; background:#000;
+          display:block; }
+  #nomeFoto { padding:8px 14px 2px; color:var(--faint); font:12px ui-monospace,Menlo,monospace; }
+
+  .tag { padding:11px 14px; border-bottom:1px solid var(--line); }
+  /* Un filo a sinistra sui tag ancora senza risposta: scorrendo si vede subito
+     cosa manca, senza contare i pulsanti accesi. */
+  .tag.intatto { border-left:2px solid var(--acc); padding-left:12px; }
+  .tag .d { margin-bottom:8px; font-size:15px; }
+  .scelte { display:flex; gap:8px; }
+  .scelte button {
+    flex:1; padding:11px 0; border-radius:10px; border:1px solid var(--line);
+    background:transparent; color:var(--dim); font:600 14px system-ui; cursor:pointer;
+  }
+  .scelte button.on[data-v="1"] { color:var(--si); border-color:var(--si);
+    background:color-mix(in srgb, var(--si) 12%, transparent); }
+  .scelte button.on[data-v="0"] { color:var(--no); border-color:var(--no);
+    background:color-mix(in srgb, var(--no) 12%, transparent); }
+  .scelte button.on[data-v="x"] { color:var(--forse); border-color:var(--forse);
+    background:color-mix(in srgb, var(--forse) 12%, transparent); }
+  .modelli { margin-top:8px; font-size:12.5px; color:var(--faint); }
+  .modelli.nascosto { display:none; }
+
+  footer {
+    position:fixed; left:0; right:0; bottom:0; background:var(--panel);
+    border-top:1px solid var(--line); display:flex; gap:10px; padding:10px 14px;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  }
+  footer button {
+    flex:1; padding:13px 0; border-radius:11px; border:1px solid var(--line);
+    background:transparent; color:var(--fg); font:600 15px system-ui; cursor:pointer;
+  }
+  footer button.primario { background:var(--acc); border-color:var(--acc); color:#fff; }
+  footer button:disabled { opacity:.4; }
+
+  .avviso { margin:12px 14px; padding:11px 13px; border:1px solid var(--line);
+            border-radius:10px; background:var(--panel); color:var(--dim); font-size:13.5px; }
+  .avviso b { color:var(--fg); font-weight:600; }
+  #occhio { background:none; border:0; color:var(--acc); font-size:13px;
+            cursor:pointer; padding:2px 0; }
+  #conti { margin:14px; }
+  #conti table { border-collapse:collapse; width:100%; font-size:14px; }
+  #conti th, #conti td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); }
+  #conti td.n { text-align:right; font-variant-numeric:tabular-nums; }
+  #conti th { color:var(--faint); font-size:12px; text-transform:uppercase; font-weight:600; }
+  #eco { position:fixed; left:0; right:0; bottom:calc(74px + env(safe-area-inset-bottom));
+         text-align:center; font-size:13px; color:var(--faint); pointer-events:none; }
+</style>
+</head>
+<body>
+<div id="barra"></div>
+<header>
+  <b id="titolo">Banco di prova</b>
+  <span class="quante" id="quante"></span>
+</header>
+
+<div id="app"></div>
+<div id="eco"></div>
+
+<footer>
+  <button id="indietro">←</button>
+  <button id="avanti" class="primario">avanti →</button>
+</footer>
+
+<script>
+const $ = i => document.getElementById(i);
+let D = null, i = 0, sporco = {}, mostraModelli = false;
+
+// Una foto e' "da fare" se ha ancora tag mai toccati. L'incerto messo a mano
+// e' una decisione e conta come fatta: si distingue dal non annotato perche'
+// l'utente l'ha scelto (lo teniamo in un elenco a parte, sul telefono).
+let decisi = {};
+try { decisi = JSON.parse(localStorage.getItem("bancoDecisi") || "{}"); } catch {}
+// Una foto e' da fare se non e' ancora stata rivista. Prima ci si affidava a
+// un elenco nella memoria del browser per sapere quali "x" fossero scelte
+// dell'annotatore: informazione che viveva sul telefono e non nel dataset.
+const daFare = nome => !D.foto[nome].salta && !D.foto[nome].rivista &&
+  D.tag.some(t => D.foto[nome][t.id] === "x" && !(decisi[nome] || []).includes(t.id));
+
+// Lo schermo resta acceso finche' si annota: 2000 tocchi con il telefono che
+// si spegne ogni mezzo minuto sono un'altra cosa. Il blocco cade da solo
+// quando la pagina passa in secondo piano, quindi va ripreso al ritorno.
+let blocco = null;
+async function tieniAcceso() {
+  if (!("wakeLock" in navigator)) return;
+  try { blocco = await navigator.wakeLock.request("screen"); }
+  catch { blocco = null; }              // batteria scarica o permesso negato
+}
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && !blocco) tieniAcceso();
+});
+// Secondo tentativo al primo tocco: se la pagina si e' aperta mentre non era
+// visibile, la richiesta viene rifiutata (NotAllowedError) e senza questo
+// resterebbe rifiutata per tutta la sessione.
+addEventListener("pointerdown", function una() {
+  if (!blocco) tieniAcceso();
+  removeEventListener("pointerdown", una);
+}, { once: true });
+
+// Dieci millisecondi a ogni tocco: su un compito ripetitivo si sente che la
+// scelta e' passata senza doverla verificare con gli occhi. Molti telefoni la
+// ignorano se l'utente non ha ancora interagito, quindi non si controlla nulla.
+const tocco = () => { try { navigator.vibrate?.(10); } catch {} };
+
+const eco = (t, ms = 2000) => { $("eco").textContent = t;
+  clearTimeout(eco.t); eco.t = setTimeout(() => $("eco").textContent = "", ms); };
+
+async function carica() {
+  D = await fetch("/api/banco").then(r => r.json());
+  if (D.error) { $("app").innerHTML = `<div class="avviso">${D.error}</div>`; return; }
+  D.nomi = Object.keys(D.foto).sort();
+  // Con 204 foto non si ricomincia mai da capo: si riprende dalla prima
+  // rimasta senza giudizio.
+  const primaAperta = D.nomi.findIndex(n => daFare(n));
+  i = primaAperta < 0 ? 0 : primaAperta;
+  disegna();
+}
+
+function disegna() {
+  if (i >= D.nomi.length || !D.nomi.some(daFare)) return disegnaFine();
+  const nome = D.nomi[i], v = D.foto[nome];
+  const restano = D.nomi.filter(daFare).length;
+  $("quante").textContent = `${i + 1} di ${D.nomi.length} · ne restano ${restano}`;
+  $("barra").style.width = (100 * (D.nomi.length - restano) / D.nomi.length) + "%";
+  $("avanti").textContent = i === D.nomi.length - 1 ? "finisci" : "avanti →";
+  $("indietro").disabled = i === 0;
+
+  const p = [];
+  p.push(`<img id="foto" src="/api/banco/foto?id=${nome}" alt="">`);
+  p.push(`<div id="nomeFoto">${nome} · ${v.asse}
+          <button id="occhio">${mostraModelli ? "nascondi" : "mostra"} le risposte dei modelli</button></div>`);
+  if (i === 0) p.push(`<div class="avviso"><b>Guarda la foto, non i modelli.</b>
+    Le loro risposte sono nascoste di proposito: vederle mentre decidi ti sposta
+    verso il loro parere, e la verità di riferimento smette di essere
+    indipendente. <b>Incerto</b> è una risposta legittima — quei casi restano
+    fuori dal punteggio invece di inquinarlo.</div>`);
+
+  D.tag.forEach(t => {
+    const cur = v[t.id];
+    const risp = D.risposte?.[nome]?.[t.id] || {};
+    const detto = Object.entries(risp).map(([m, r]) =>
+      `${m.split(":")[1] || m}: ${r === 1 ? "sì" : r === 0 ? "no" : "—"}`).join(" · ");
+    const intatto = cur === "x" && !(decisi[nome] || []).includes(t.id);
+    p.push(`<div class="tag${intatto ? " intatto" : ""}" data-tag="${t.id}">
+      <div class="d">${t.domanda}</div>
+      <div class="scelte">
+        <button data-v="1" class="${cur === 1 ? "on" : ""}">sì</button>
+        <button data-v="0" class="${cur === 0 ? "on" : ""}">no</button>
+        <button data-v="x" class="${cur === "x" && (decisi[nome] || []).includes(t.id) ? "on" : ""}">incerto</button>
+      </div>
+      <div class="modelli ${mostraModelli ? "" : "nascosto"}">${detto}</div>
+    </div>`);
+  });
+  $("app").innerHTML = p.join("");
+
+  $("occhio").onclick = () => { mostraModelli = !mostraModelli; disegna(); };
+  $("app").querySelectorAll(".tag").forEach(el => {
+    el.querySelectorAll(".scelte button").forEach(b => {
+      b.onclick = () => {
+        tocco();
+        const val = b.dataset.v === "x" ? "x" : +b.dataset.v;
+        D.foto[nome][el.dataset.tag] = val;
+        if (val === "x") {
+          (decisi[nome] = decisi[nome] || []).push(el.dataset.tag);
+          try { localStorage.setItem("bancoDecisi", JSON.stringify(decisi)); } catch {}
+        }
+        (sporco[nome] = sporco[nome] || {})[el.dataset.tag] = val;
+        el.querySelectorAll(".scelte button").forEach(x => x.classList.toggle("on", x === b));
+        salva();
+      };
+    });
+  });
+  scrollTo(0, 0);
+}
+
+// Si salva mentre annoti, non alla fine: se il telefono si blocca o la pagina
+// si chiude, il lavoro fatto resta.
+let tSalva = null;
+function salva() {
+  clearTimeout(tSalva);
+  tSalva = setTimeout(async () => {
+    if (!Object.keys(sporco).length) return;
+    const carico = sporco; sporco = {};
+    try {
+      const r = await fetch("/api/banco", { method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ foto: carico }) }).then(x => x.json());
+      eco(r.error ? "Non salvato: " + r.error : "salvato");
+    } catch { Object.assign(sporco, carico); eco("Il Mac non risponde"); }
+  }, 500);
+}
+
+async function disegnaFine() {
+  $("quante").textContent = "fatto";
+  $("barra").style.width = "100%";
+  $("app").innerHTML = `<div class="avviso">Ricalcolo con la tua verità…</div>`;
+  $("avanti").textContent = "rivedi da capo";
+  const c = await fetch("/api/banco/conti").then(r => r.json());
+  if (c.error) { $("app").innerHTML = `<div class="avviso">${c.error}</div>`; return; }
+  const righe = c.tag.map(t => {
+    const sospetto = Math.min(...c.modelli.map(m => t.p[m][0] / (t.p[m][1] || 1))) < 0.7;
+    return `<tr><td>${t.domanda}</td>` + c.modelli.map(m =>
+      `<td class="n" ${sospetto ? 'style="color:var(--no)"' : ""}>${t.p[m][0]}/${t.p[m][1]}</td>`).join("") + "</tr>";
+  }).join("");
+  $("app").innerHTML = `<div id="conti">
+    <div class="avviso">Questi numeri ora sono <b>tuoi</b>. I tag in rosso stanno
+      sotto il 70% per entrambi i modelli: prima di dare la colpa al modello,
+      rileggi la domanda — se davanti al disaccordo devi fermarti a pensare,
+      la domanda è scritta male.</div>
+    <table><tr><th>domanda</th>${c.modelli.map(m =>
+      `<th class="n">${m.split(":")[1] || m}</th>`).join("")}</tr>
+      ${righe}
+      <tr><td><b>totale</b></td>${c.modelli.map(m =>
+        `<td class="n"><b>${c.totale[m][0]}/${c.totale[m][1]}</b> (${
+          Math.round(100 * c.totale[m][0] / (c.totale[m][1] || 1))}%)</td>`).join("")}</tr>
+      <tr><td>risposte illeggibili</td>${c.modelli.map(m =>
+        `<td class="n">${c.illeggibili[m]}</td>`).join("")}</tr>
+    </table></div>`;
+}
+
+$("avanti").onclick = () => {
+  tocco();
+  if (i >= D.nomi.length) { i = 0; return disegna(); }
+  // Salta alle non annotate: tornando domani non si riscorrono le fatte.
+  const dopo = D.nomi.findIndex((n, k) => k > i && daFare(n));
+  i = dopo < 0 ? D.nomi.length : dopo;
+  disegna();
+};
+$("indietro").onclick = () => { tocco(); if (i > 0) { i--; disegna(); } };
+addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") $("avanti").click();
+  if (e.key === "ArrowLeft") $("indietro").click();
+});
+carica();
+tieniAcceso();
+</script>
+</body>
+</html>

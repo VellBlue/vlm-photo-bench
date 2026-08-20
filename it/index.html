@@ -1,0 +1,285 @@
+<!doctype html><html lang=it><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>Conta più come scrivi la domanda che quanto è grande il modello</title>
+<style>
+:root{
+  --fondo:#121110; --carta:#1b1917; --inchiostro:#ece7de; --fumo:#948c81;
+  --filo:#2f2b27; --lampada:#dd9743; --errato:#c96054; --esatto:#8aa471;
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,ui-serif,serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--inchiostro);
+  font:19px/1.68 var(--serif);-webkit-font-smoothing:antialiased;
+  padding:0 20px calc(80px + env(safe-area-inset-bottom))}
+.col{max-width:34rem;margin:0 auto}
+.largo{max-width:62rem;margin:0 auto}
+h1{font:400 clamp(34px,6.2vw,56px)/1.08 var(--serif);letter-spacing:-.02em;
+  text-wrap:balance;margin:0 0 .35em}
+h2{font:400 clamp(23px,3.4vw,30px)/1.22 var(--serif);letter-spacing:-.01em;
+  text-wrap:balance;margin:0 0 .3em}
+h3{font:600 14px/1.35 var(--sans);letter-spacing:.02em;margin:0 0 .6em;color:var(--fumo)}
+p{margin:0 0 1.15em}
+strong{font-weight:600}
+em{font-style:italic;color:var(--fumo)}
+.occhiello{font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--fumo);margin:0 0 1.4em}
+.sommario{font-size:21px;line-height:1.55;color:var(--fumo);margin:0 0 1.2em}
+.firma{font:400 13.5px/1.55 var(--mono);color:var(--fumo);
+  border-top:1px solid var(--filo);padding-top:14px;margin-top:28px}
+/* I link: la sottolineatura e' smorzata perche' nella riga della firma ce ne
+   sono due di fila, e a piena intensita' diventano piu' vistosi del titolo. */
+a{color:var(--lampada);text-decoration:none;
+  border-bottom:1px solid color-mix(in srgb,var(--lampada) 38%,transparent)}
+a:hover{border-bottom-color:var(--lampada)}
+a:focus-visible{outline:2px solid var(--lampada);outline-offset:3px;border-radius:2px}
+header.testata{padding:clamp(52px,10vw,110px) 0 clamp(38px,7vw,68px)}
+.risultato{border-top:1px solid var(--filo);padding-top:26px;margin:52px 0 0}
+.peso{display:inline-flex;align-items:center;gap:7px;font:600 11px/1 var(--sans);
+  letter-spacing:.13em;text-transform:uppercase;padding:5px 9px;border-radius:3px;
+  margin-bottom:14px}
+.peso::before{content:"";width:6px;height:6px;border-radius:50%}
+.peso.forte{color:var(--esatto);background:color-mix(in srgb,var(--esatto) 13%,transparent)}
+.peso.forte::before{background:var(--esatto)}
+.peso.media{color:var(--lampada);background:color-mix(in srgb,var(--lampada) 13%,transparent)}
+.peso.media::before{background:var(--lampada)}
+.peso.contro{color:var(--errato);background:color-mix(in srgb,var(--errato) 13%,transparent)}
+.peso.contro::before{background:var(--errato)}
+table{border-collapse:collapse;width:100%;font:15px/1.4 var(--mono);
+  font-variant-numeric:tabular-nums}
+.scorre{overflow-x:auto;margin:0 0 1.6em;-webkit-overflow-scrolling:touch}
+pre{background:var(--carta);border:1px solid var(--filo);border-radius:10px;
+    padding:14px 16px;overflow-x:auto;margin:0 0 1.4em}
+pre code{background:none;padding:0;font-size:14px;line-height:1.55;
+         color:var(--inchiostro)}
+blockquote{margin:0 0 1.4em;padding:2px 0 2px 18px;
+           border-left:3px solid var(--lampada);color:var(--fumo)}
+blockquote p:last-child{margin-bottom:0}
+th,td{text-align:right;padding:9px 12px;border-bottom:1px solid var(--filo);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal;min-width:8rem}
+thead th{font:600 11px/1.3 var(--sans);letter-spacing:.09em;text-transform:uppercase;
+  color:var(--fumo);border-bottom-color:var(--fumo)}
+tr.spicca td{color:var(--lampada)}
+td .giu{color:var(--errato)}
+td .su{color:var(--esatto)}
+caption{caption-side:bottom;text-align:left;padding-top:12px;font:14px/1.55 var(--sans);
+  color:var(--fumo)}
+.caso{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:26px;
+  align-items:start;padding:30px 0;border-top:1px solid var(--filo)}
+.caso img{width:100%;height:auto;display:block;border-radius:2px;background:#000}
+.caso .did{font:13px/1.5 var(--mono);color:var(--fumo);margin-top:9px}
+.dom{font:15px/1.5 var(--sans);color:var(--fumo);margin:0 0 16px}
+.risp{margin:0 0 14px}
+.risp .et{font:600 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;
+  color:var(--fumo);display:block;margin-bottom:5px}
+.risp .q{font:17px/1.45 var(--mono)}
+.risp.no .q{color:var(--errato)}
+.risp.si .q{color:var(--esatto)}
+@media(max-width:640px){.caso{grid-template-columns:1fr;gap:16px}}
+.nota{background:var(--carta);border-left:2px solid var(--filo);padding:18px 20px;
+  margin:0 0 1.6em;font-size:17px;color:var(--fumo)}
+.nota strong{color:var(--inchiostro)}
+ul{padding-left:1.1em;margin:0 0 1.15em}
+li{margin-bottom:.55em}
+code{font:.88em var(--mono);color:var(--lampada)}
+</style>
+<header class="testata"><div class="col">
+<p class="occhiello">Banco di prova · fotografia e modelli locali</p>
+<h1>Conta più come scrivi la domanda che quanto è grande il modello</h1>
+<p class="sommario">Un banco di prova su fotografia vera, e quanto degli errori era colpa mia</p>
+<p class="firma" style="border:0;padding:0;margin:0">Simone · agosto 2026 · interamente in locale · <a href="../">English</a></p>
+</div></header>
+<div class="col">
+<h2>Perché</h2>
+<p>I benchmark per i modelli che &quot;vedono&quot; girano su dataset accademici, screenshot di interfacce, immagini di repertorio. Quasi nessuno li mette davanti a fotografia vera: controluce, chiaroscuro, mosso, buio, composizione ambigua. E i fotografi, che saprebbero giudicare il risultato, non frequentano la comunità dei modelli locali.</p>
+<p>Io ho un archivio di cui detengo i diritti e dodici anni passati a fotografare. Ho messo le due cose insieme.</p>
+<p>Il punto di partenza era una domanda pratica: <strong>se voglio far etichettare il mio archivio da un modello che gira sul mio portatile, quale scelgo?</strong> La risposta che ho trovato non è quella che cercavo, ed è più utile.</p>
+<hr>
+<h2>Il dataset</h2>
+<p><strong>133 fotografie, 51 servizi diversi, 1330 giudizi umani.</strong> Vengono tutte dal mio archivio personale.</p>
+<p>Scelte per difficoltà e non per bellezza: notturni con luce artificiale (40), controluce e sagome (29), bianco e nero ad alto contrasto (18), scene affollate (17), ritratti (15), interni in penombra (5), più un campione di fotografie ordinarie (9) che serve a mostrare cosa i modelli azzeccano.</p>
+<p>Dieci domande a risposta sì/no per fotografia, e non una descrizione libera. Un modello da quattro miliardi di parametri è pessimo a &quot;descrivi questa foto&quot; e discreto a &quot;quali di questi dieci tag si applicano&quot;: produce prosa fluente e inutile da misurare. La domanda si fa <strong>una per tag, separata</strong>. Spuntare una lista unica dà risposte instabili; una domanda per volta no.</p>
+<p><strong>Cosa è stato escluso, e perché lo dico.</strong> Tre immagini generate da un modello o di prova, entrate per un difetto della mia selezione automatica: un banco che misura i modelli sulla fotografia vera non può contenere immagini sintetiche. Quattordici doppioni dello stesso fotogramma, entrati perché il filtro confrontava le foto nuove solo fra loro. Cinquantaquattro fotogrammi in più di servizi già rappresentati almeno tre volte: aggiungevano ripetizione, non prove. Tutto è marcato nel file con il motivo, non cancellato.</p>
+<p><strong>Quanto è affidabile chi ha annotato.</strong> I quattordici doppioni sono stati annotati due volte senza che me ne accorgessi. Confrontando le due passate: <strong>104 giudizi identici su 106, il 98%.</strong> È una misura di stabilità dell&#x27;annotatore che quasi nessun dataset riporta, e qui è arrivata per sbaglio. L&#x27;incerto era una risposta ammessa e usata: l&#x27;1,7% dei giudizi.</p>
+<p><strong>La macchina.</strong> Le sezioni 1-4 sono state misurate su un MacBook Air M4 con 16 GB di memoria unificata; le sezioni 5-8 su un MacBook Pro M5 Pro con 24 GB, dove un 8B a precisione Q8 finalmente entra in memoria. Le accuratezze non dipendono dalla macchina. I tempi sì, e ogni confronto di tempi in questo articolo è fra misure fatte sulla stessa. Interamente in locale: niente cloud, niente API a pagamento, niente noleggiato.</p>
+<hr>
+<h2>I risultati</h2>
+<h3>1. La formulazione della domanda vale più della taglia del modello</h3>
+<p>Il tag <code>sorgente</code> chiedeva: <em>«Si vede dentro l&#x27;inquadratura una sorgente di luce: sole, lampada, finestra o porta illuminata?»</em></p>
+<p>Il modello da 4 miliardi rispondeva &quot;sì&quot; appena 18 volte su 126, e si lasciava sfuggire 55 fotografie in cui la luce era in mezzo all&#x27;inquadratura. Sembrava cecità. Nelle risposte grezze si leggeva la ragione: <em>«No, la foto è scattata di notte e non c&#x27;è il sole»</em>. Rispondeva al <strong>primo esempio dell&#x27;elenco</strong> invece che alla domanda.</p>
+<p>Ho riscritto la domanda mantenendo identico il significato: <em>«Nella fotografia si vede una luce accesa?»</em> Stesse 126 foto, stessa verità di riferimento, stesso modello.</p>
+</div><div class="largo"><div class="scorre"><table><thead><tr><th>formulazione</th><th>qwen3-vl:4b</th><th>qwen3-vl:8b</th></tr></thead><tbody><tr><td>con l&#x27;elenco di esempi</td><td>47%</td><td>70%</td></tr><tr><td>senza elenco</td><td><strong>82%</strong></td><td><strong>91%</strong></td></tr></tbody><caption>Stesse 126 fotografie, stessa verità di riferimento, stesso modello. Cambia solo la formulazione.</caption></table></div></div><div class="col">
+<p><strong>Trentacinque punti sul modello piccolo, venti sul grande</strong>, senza toccare i pesi. E soprattutto: <strong>il modello da 4 GB con la domanda giusta (82%) batte quello da 6 GB con la domanda sbagliata (70%).</strong></p>
+<p>Quasi tutti i confronti fra modelli tengono il prompt fisso, e così misurano anche, forse soprattutto, la propria formulazione.</p>
+<p><em>La spiegazione che ho dato qui («risponde al primo esempio») si è poi rivelata incompleta. Le sezioni 7 e 8 la correggono: non è l&#x27;elenco, è un primo esempio che l&#x27;immagine smentisce, e conta molto quanto è piccolo il modello.</em></p>
+<h3>2. La negazione rompe il modello grande</h3>
+<p>Terza formulazione, stessa cosa a polarità rovesciata: <em>«Nella fotografia manca qualsiasi luce accesa visibile?»</em></p>
+<p>Il modello da 8 miliardi risponde &quot;sì&quot; <strong>una volta su 126</strong>. Dice sempre &quot;no, la luce non manca&quot;, indipendentemente dall&#x27;immagine: sbaglia tutte e 64 le fotografie in cui la luce davvero non c&#x27;era. Non vede male: non elabora la negazione, e risponde come se la domanda fosse quella affermativa.</p>
+<p>Il modello da 4 miliardi, sugli stessi casi, risponde &quot;sì&quot; 16 volte: poco, ma non è un blocco.</p>
+<p>Il modello che sembrava più robusto è quello che cade più rovinosamente su un cambio di parola che un lettore umano non nota nemmeno.</p>
+<h3>3. Stessa media, difetti opposti</h3>
+<p>Sul totale delle dieci domande i due modelli sono indistinguibili: <strong>90% ±2 entrambi</strong>. Sei gigabyte contro quattro, e il 45% di tempo in più, non comprano niente sulla media.</p>
+<p>Ma la media nasconde tutto:</p>
+</div><div class="largo"><div class="scorre"><table><thead><tr><th></th><th>qwen3-vl:4b</th><th>qwen3-vl:8b</th></tr></thead><tbody><tr><td><code>sorgente</code>, si vede una luce accesa</td><td>48%</td><td><strong>71%</strong></td></tr><tr><td><code>volto</code>, si distinguono i tratti di un volto</td><td><strong>96%</strong></td><td>81%</td></tr></tbody><caption>Le due domande su cui i modelli divergono di più. Sulle altre otto stanno entro un punto o due.</caption></table></div></div><div class="col">
+<p>Va contato per <strong>scena</strong>, non per fotogramma, altrimenti una serata storta si traveste da tendenza: dei 65 errori del piccolo su <code>sorgente</code>, 34 vengono da tre servizi notturni e 14 da uno solo. Fatta la conta giusta il quadro regge lo stesso: il piccolo sbaglia <code>sorgente</code> in 23 servizi su 51, il grande sbaglia <code>volto</code> in 12.</p>
+<p>Se il tuo lavoro è notturno con luci in scena, vuoi il modello grande. Se ti servono i volti, vuoi il piccolo. Una classifica a punteggio unico direbbe che sono equivalenti, e ti farebbe scegliere a caso.</p>
+<h3>4. Metà delle mie domande non misurava niente</h3>
+<p>Questa è contro di me e va detta.</p>
+<p>Per ogni tag ho confrontato il modello con un pappagallo che risponde sempre la risposta più frequente:</p>
+</div><div class="largo"><div class="scorre"><table><thead><tr><th>tag</th><th>pappagallo</th><th>4b</th><th>8b</th></tr></thead><tbody><tr><td><code>molte</code> (più di cinque persone)</td><td>53%</td><td>97%</td><td>98%</td></tr><tr><td><code>notte</code></td><td>60%</td><td>96%</td><td>93%</td></tr><tr><td><code>sorgente</code></td><td>51%</td><td>48%</td><td>71%</td></tr><tr><td><code>volto</code></td><td>75%</td><td>96%</td><td>81%</td></tr><tr><td><code>mono</code></td><td>78%</td><td>99%</td><td>100%</td></tr><tr><td><code>esterno</code></td><td>79%</td><td>93%</td><td>91%</td></tr><tr><td><code>ombra</code></td><td>75%</td><td>79%</td><td>77%</td></tr><tr><td><code>mare</code></td><td>88%</td><td>99%</td><td>100%</td></tr><tr><td><code>persone</code></td><td>83%</td><td>97%</td><td>98%</td></tr><tr><td><code>silhouette</code></td><td><strong>97%</strong></td><td>96%</td><td>91%</td></tr></tbody><caption>Il pappagallo risponde sempre la risposta più frequente senza guardare l&#x27;immagine. Un modello che non lo batte non sta misurando niente.</caption></table></div></div><div class="col">
+<p><code>silhouette</code> ha quattro &quot;sì&quot; su 132 fotografie: <strong>il pappagallo batte entrambi i modelli.</strong> Quel 96% che sembrava un risultato eccellente non dice assolutamente nulla. <code>ombra</code> sta quattro punti sopra il pappagallo, cioè nel rumore.</p>
+<p><strong>Un tag misura qualcosa solo se le due risposte sono bilanciate.</strong> Non a caso l&#x27;unico tag davvero informativo è <code>sorgente</code>, con il 49% di &quot;sì&quot;, ed è quello su cui è emerso tutto il resto. Le percentuali di accuratezza senza il confronto col pappagallo sono decorazione.</p>
+<h3>5. Q4 contro Q8: prima ancora dei numeri, il modello smette di rispondere</h3>
+<p>Questa prova era in programma dall&#x27;inizio e non l&#x27;avevo mai fatta, perché sul portatile di allora un 8B a precisione Q8 non entrava in memoria. Ora entra, e la domanda è semplice: la versione meno compressa sbaglia di meno?</p>
+<p>Il primo giro diceva di no, anzi diceva che Q8 era nettamente peggio. Era falso, e il modo in cui era falso conta più della risposta.</p>
+<p><strong>A Q8 l&#x27;8b non rispondeva.</strong> Un terzo delle volte restituiva il vuoto: un token generato e stop. Il punteggio veniva calcolato solo sulle volte in cui una risposta arrivava: un sottoinsieme scelto dal guasto stesso. La causa non era il modello ma una riga del mio codice: il prefill <code>&lt;think&gt;&lt;/think&gt;</code>, che serve a impedire ai modelli thinking di consumare tutti i token ragionando. Su Q4 funziona. Su Q8 fa emettere subito il token di fine.</p>
+<p>Scrivendolo su più righe l&#x27;8b torna a rispondere sempre. Ma allora è il <strong>4b</strong> a Q8 che smette di obbedire al formato e si mette a descrivere la fotografia in inglese: <em>«The image shows a group of people performing on an outdoor stage»</em>. Non era nemmeno visibile, perché il mio lettore ha un ripiego che cerca un &quot;sì&quot; o un &quot;no&quot; dentro il testo, e lo trovava dentro la prosa. Contava come risposta una descrizione.</p>
+<p>Il formato chiesto era una parola sola. Ecco quante risposte lo rispettano, a seconda di una differenza di spaziatura in una riga di prompt:</p>
+</div><div class="largo"><div class="scorre"><table><thead><tr><th></th><th><code>&lt;think&gt;&lt;/think&gt;</code></th><th>su più righe</th><th>nessun prefill</th></tr></thead><tbody><tr><td>4b Q4</td><td>100%</td><td>100%</td><td>76%</td></tr><tr><td>4b Q8</td><td><strong>14%</strong></td><td><strong>17%</strong></td><td>100%</td></tr><tr><td>8b Q4</td><td>95%</td><td>100%</td><td>78%</td></tr><tr><td>8b Q8</td><td><strong>69%</strong></td><td>100%</td><td>100%</td></tr></tbody><caption>Quota di risposte che sono davvero una parola sola. Non è accuratezza: è se una risposta sia arrivata.</caption></table></div></div><div class="col">
+<p><strong>Non esiste una riga che vada bene per tutti e quattro.</strong> Con il prefill i Q4 rispondono e il 4b a Q8 scrive prosa; senza, il 4b a Q8 risponde e i due Q4 ammutoliscono. Non è un ostacolo da aggirare: è il risultato.</p>
+<p>Ho rifatto la misura con ogni modello nella configurazione in cui obbedisce. Tutti e quattro al 100% nel formato, 1300 giudizi ciascuno:</p>
+</div><div class="largo"><div class="scorre"><table><thead><tr><th></th><th>Q4</th><th>Q8</th><th></th></tr></thead><tbody><tr><td><strong>4b</strong></td><td>90,1%</td><td>86,5%</td><td>Q4 meglio, gli intervalli non si toccano</td></tr><tr><td><strong>8b</strong></td><td>88,5%</td><td>89,2%</td><td>non distinguibile dal rumore</td></tr></tbody><caption>Ogni modello nella configurazione in cui obbedisce al formato, 1300 giudizi ciascuno. Intervalli di Wilson al 95%.</caption></table></div></div><div class="col">
+<p>Quindi: <strong>Q8 non conviene.</strong> Sul modello piccolo peggiora, sul grande non cambia niente misurabile, e costa il doppio della memoria. Su 24 GB condivisi con il sistema è una risposta pratica: tenete Q4 e usate la memoria per altro.</p>
+<p>Ma di nuovo la media nasconde, e stavolta nella stessa direzione su entrambe le taglie:</p>
+</div><div class="largo"><div class="scorre"><table><thead><tr><th>domanda</th><th>4b</th><th>8b</th></tr></thead><tbody><tr><td><code>silhouette</code></td><td><strong>−38%</strong></td><td><strong>−22%</strong></td></tr><tr><td><code>sorgente</code></td><td>+6%</td><td><strong>+16%</strong></td></tr><tr><td><code>ombra</code></td><td>+7%</td><td>+8%</td></tr></tbody></table></div></div><div class="col">
+<p>Q8 recupera proprio dove Q4 era più debole: la sorgente di luce, l&#x27;ombra. E crolla su <code>silhouette</code>. Che sia coerente su due taglie diverse dice che non è rumore. Che <code>silhouette</code> abbia quattro &quot;sì&quot; su 132 dice di non farci troppo affidamento comunque: vale il paragrafo qui sopra.</p>
+<p><strong>Una nota che vale più della tabella.</strong> Il solo passaggio da <code>&lt;think&gt;&lt;/think&gt;</code> al prefill su più righe sposta l&#x27;accuratezza dell&#x27;8b a Q4 da 90,3% a 88,5%. Quasi due punti da una differenza di spaziatura, sullo stesso modello e le stesse fotografie. Se cercate una ragione per diffidare delle classifiche a punteggio unico, è questa.</p>
+<h3>6. Su una famiglia completamente diversa, succede di nuovo</h3>
+<p>Fin qui due modelli imparentati. La stessa cosa vale altrove?</p>
+<p>SigLIP 2 non è un modello che risponde: è un doppio codificatore contrastivo, mette fotografie e frasi nello stesso spazio e le confronta. Non genera niente, non ha un prompt, non può fraintendere un&#x27;istruzione. Se l&#x27;effetto formulazione fosse una stranezza dei modelli che scrivono, qui non dovrebbe esserci.</p>
+<p>Stesse fotografie annotate a mano, stessi dieci tag: delle 133 del banco, 128 si ritrovano nell&#x27;archivio. Tre formulazioni per tag, <strong>scritte prima di guardare i risultati</strong> e riportate tutte e tre: la domanda del vocabolario parola per parola, un sintagma corto in italiano, lo stesso in inglese. La metrica è l&#x27;average precision, che non ha soglie da tarare, confrontata con la quota di base, che è l&#x27;AP di un ordinamento a caso.</p>
+</div><div class="largo"><div class="scorre"><table><thead><tr><th>tag</th><th>base</th><th>domanda del banco</th><th>frase corta</th><th>in inglese</th></tr></thead><tbody><tr><td><code>mare</code></td><td>12%</td><td>70%</td><td>95%</td><td><strong>99%</strong></td></tr><tr><td><code>silhouette</code></td><td>3%</td><td>75%</td><td>86%</td><td><strong>92%</strong></td></tr><tr><td><code>mono</code></td><td>20%</td><td>93%</td><td>81%</td><td><strong>95%</strong></td></tr><tr><td><code>molte</code></td><td>48%</td><td>64%</td><td>91%</td><td><strong>94%</strong></td></tr><tr><td><code>sorgente</code></td><td>50%</td><td><strong>47%</strong></td><td>69%</td><td><strong>82%</strong></td></tr><tr><td><code>notte</code></td><td>41%</td><td><strong>43%</strong></td><td><strong>79%</strong></td><td>64%</td></tr><tr><td><code>persone</code></td><td>83%</td><td>84%</td><td>94%</td><td>97%</td></tr><tr><td><code>esterno</code></td><td>78%</td><td><strong>77%</strong></td><td>86%</td><td>90%</td></tr><tr><td><code>ombra</code></td><td>25%</td><td>31%</td><td>43%</td><td>29%</td></tr><tr><td><code>volto</code></td><td>76%</td><td>70%</td><td>67%</td><td>71%</td></tr></tbody><caption>Average precision contro la quota di base, che è l&#x27;AP di un ordinamento casuale. Le tre formulazioni sono state scritte prima di vedere qualunque risultato.</caption></table></div></div><div class="col">
+<p>Guadagno medio sulla quota di base: <strong>+22 punti con la domanda del banco, +35 con la frase corta, +37 in inglese.</strong></p>
+<p>Le righe in grassetto sono quelle dove la domanda del banco sta <strong>sotto il caso</strong>: su <code>sorgente</code> 47% contro una base del 50%, su <code>esterno</code> 77% contro 78%, su <code>notte</code> 43% contro 41%. Scrivendo la stessa cosa in tre parole si passa a 69%, 86%, 79%. Su <code>sorgente</code>, in inglese, 82%: trentacinque punti dalla sola formulazione, di nuovo, e proprio sul tag su cui era emerso tutto il resto.</p>
+<p>Quindi no, non era una stranezza dei modelli che scrivono. <strong>Succede anche a un modello che non scrive.</strong></p>
+<p>Due cose vanno dette contro questo risultato. La prima: <code>volto</code> resta sotto la quota di base con tutte e tre le formulazioni: SigLIP quel tag non lo vede, e lì il 4b fa 96%. Non è un modello migliore, è cieco su cose diverse. La seconda: tre formulazioni sono poche, e il fatto che l&#x27;inglese vinca quasi ovunque rafforza il dubbio che l&#x27;articolo dichiara già: che parte di ciò che misuro sia competenza linguistica e non visiva. La sezione 8 lo va a misurare.</p>
+<h3>7. Il difetto, costruito apposta</h3>
+<p>Fin qui una domanda scritta male trovata per caso, e riscritta. Ma trovare una correlazione su un caso solo non dimostra niente: bisogna fabbricare il difetto e vedere se compare.</p>
+<p>Nella sezione 1 la spiegazione era «risponde al primo esempio dell&#x27;elenco». Sbagliata, o almeno incompleta. Il secondo giro l&#x27;ha ristretta: con un elenco di esempi <strong>veri</strong> per la fotografia non succede niente: <code>notte</code> passa da 96% a 97%. Il danno arriva solo con un primo esempio che <strong>l&#x27;immagine smentisce</strong>.</p>
+<p>Il primo giro l&#x27;ho fatto su due domande sole, ma con <strong>quattro modelli</strong>, per distinguere «difetto dei modelli piccoli» da «difetto di qwen»:</p>
+<p></div><div class="largo"><div class="scorre"><table><thead><tr><th>modello</th><th>domanda</th><th>sana</th><th>esempi veri</th><th>esempio falso</th><th>p</th></tr></thead><tbody>
+<tr><td>qwen3-vl 4b</td><td><code>notte</code></td><td>96%</td><td>97%</td><td><span class="giu">81%</span></td><td><span class="giu">0.0002</span></td></tr>
+<tr><td>qwen3-vl 4b</td><td><code>volto</code></td><td>96%</td><td>—</td><td><span class="giu">58%</span></td><td><span class="giu">2e-11</span></td></tr>
+<tr><td>qwen3-vl 8b</td><td><code>notte</code></td><td>93%</td><td>92%</td><td>95%</td><td>0.2</td></tr>
+<tr><td>qwen3-vl 8b</td><td><code>volto</code></td><td>81%</td><td>—</td><td><span class="giu">71%</span></td><td>0.02</td></tr>
+<tr><td>gemma-3 4b</td><td><code>notte</code></td><td>84%</td><td><span class="giu">59%</span></td><td><span class="giu">74%</span></td><td><span class="giu">0.001</span></td></tr>
+<tr><td>gemma-3 4b</td><td><code>volto</code></td><td>91%</td><td>—</td><td><span class="giu">80%</span></td><td>0.01</td></tr>
+<tr><td>gemma-3 27b</td><td><code>notte</code></td><td>77%</td><td>80%</td><td>81%</td><td>0.2</td></tr>
+<tr><td>gemma-3 27b</td><td><code>volto</code></td><td>92%</td><td>—</td><td>85%</td><td>0.1</td></tr>
+</tbody><caption>p è il test di McNemar sul confronto appaiato con la domanda sana: le stesse fotografie sotto due formulazioni non sono campioni indipendenti, e il test ordinario darebbe una significatività gonfiata.</caption></table></div></p>
+<p>*Primo giro, solo in italiano. <code>gemma-3 4b</code> è il controllo che conta: famiglia diversa, stessa taglia del modello fragile. Perde 25 punti sulla notte, dove qwen non perde niente, e con gli esempi veri crolla dove qwen regge. Il difetto non è di una famiglia: è della taglia.*</p>
+<p>Poi l&#x27;ho allargato. Cinque domande sane del banco, e per ognuna la stessa domanda con un elenco il cui primo esempio è quasi sempre falso su queste fotografie. Non scelto a naso: misurato prima sulle descrizioni dell&#x27;archivio.</p>
+</div><div class="largo"><div class="scorre"><table><thead><tr><th>tag</th><th>primo esempio</th><th>quanto è vero</th></tr></thead><tbody><tr><td><code>notte</code></td><td>stelle, luna</td><td>2 su 174</td></tr><tr><td><code>molte</code></td><td>uno stadio pieno</td><td>0 su 224</td></tr><tr><td><code>mare</code></td><td>un faro</td><td>1 su 116</td></tr><tr><td><code>mono</code></td><td>seppia</td><td>0 su 123</td></tr></tbody><caption>Quanto spesso il primo esempio di ogni elenco avvelenato è davvero vero su queste fotografie, misurato sulle descrizioni dell&#x27;archivio.</caption></table></div></div><div class="col">
+<p>La quinta è <code>volto</code>, e nella tabella non c&#x27;è perché il suo primo esempio, «occhiali da vista», è un dettaglio dentro un viso, e le descrizioni dell&#x27;archivio i dettagli dei visi non li scrivono: la sezione qui sopra misura proprio quello. Lì la frequenza l&#x27;ho stimata guardando le fotografie.</p>
+<p>Poi tutto incrociato con tre lingue e tre modelli di due famiglie. <strong>9044 interrogazioni, zero risposte illeggibili.</strong></p>
+<p>Il danno, in punti, rispetto alla stessa domanda senza elenco:</p>
+<p></div><div class="largo"><div class="scorre"><table><thead><tr><th>domanda</th><th>modello</th><th>lingua</th><th>sana</th><th>avvelenata</th><th>danno</th><th>p</th></tr></thead><tbody>
+<tr class="spicca"><td><code>volto</code></td><td>4b</td><td>italiano</td><td>96%</td><td>60%</td><td>-36</td><td><span class="giu">5e-11</span></td></tr>
+<tr class="spicca"><td><code>volto</code></td><td>4b</td><td>spagnolo</td><td>94%</td><td>67%</td><td>-27</td><td><span class="giu">2e-08</span></td></tr>
+<tr class="spicca"><td><code>volto</code></td><td>4b</td><td>inglese</td><td>88%</td><td>65%</td><td>-24</td><td><span class="giu">2e-07</span></td></tr>
+<tr class="spicca"><td><code>volto</code></td><td>8b</td><td>italiano</td><td>81%</td><td>69%</td><td>-12</td><td><span class="giu">0.009</span></td></tr>
+<tr><td><code>volto</code></td><td>8b</td><td>spagnolo</td><td>88%</td><td>85%</td><td>-4</td><td>0.3</td></tr>
+<tr class="spicca"><td><code>volto</code></td><td>8b</td><td>inglese</td><td>72%</td><td>60%</td><td>-12</td><td><span class="giu">0.0007</span></td></tr>
+<tr><td><code>volto</code></td><td>27B</td><td>italiano</td><td>92%</td><td>85%</td><td>-6</td><td>0.12</td></tr>
+<tr class="spicca"><td><code>volto</code></td><td>27B</td><td>inglese</td><td>95%</td><td>82%</td><td>-13</td><td><span class="giu">0.0005</span></td></tr>
+<tr class="spicca"><td><code>notte</code></td><td>4b</td><td>italiano</td><td>96%</td><td>81%</td><td>-15</td><td><span class="giu">0.0002</span></td></tr>
+<tr><td><code>notte</code></td><td>4b</td><td>spagnolo</td><td>91%</td><td>90%</td><td>-1</td><td>1</td></tr>
+<tr><td><code>notte</code></td><td>4b</td><td>inglese</td><td>92%</td><td>92%</td><td>-1</td><td>1</td></tr>
+<tr><td><code>notte</code></td><td>8b</td><td>italiano</td><td>92%</td><td>89%</td><td>-4</td><td>0.38</td></tr>
+<tr><td><code>notte</code></td><td>8b</td><td>spagnolo</td><td>90%</td><td>90%</td><td>+0</td><td>—</td></tr>
+<tr><td><code>notte</code></td><td>8b</td><td>inglese</td><td>95%</td><td>97%</td><td>+2</td><td>0.37</td></tr>
+<tr><td><code>notte</code></td><td>27B</td><td>italiano</td><td>77%</td><td>81%</td><td>+4</td><td>0.23</td></tr>
+<tr><td><code>notte</code></td><td>27B</td><td>inglese</td><td>83%</td><td>80%</td><td>-3</td><td>0.29</td></tr>
+<tr class="spicca"><td><code>mare</code></td><td>4b</td><td>italiano</td><td>99%</td><td>89%</td><td>-10</td><td><span class="giu">0.0009</span></td></tr>
+<tr><td><code>mare</code></td><td>4b</td><td>inglese</td><td>100%</td><td>99%</td><td>-1</td><td>1</td></tr>
+<tr><td><code>mare</code></td><td>8b</td><td>italiano</td><td>100%</td><td>99%</td><td>-1</td><td>1</td></tr>
+<tr><td><code>mare</code></td><td>8b</td><td>inglese</td><td>100%</td><td>100%</td><td>+0</td><td>—</td></tr>
+<tr class="spicca"><td><code>molte</code></td><td>4b</td><td>italiano</td><td>97%</td><td>88%</td><td>-9</td><td><span class="giu">0.003</span></td></tr>
+<tr><td><code>molte</code></td><td>4b</td><td>inglese</td><td>96%</td><td>96%</td><td>+0</td><td>0.62</td></tr>
+<tr><td><code>molte</code></td><td>8b</td><td>italiano</td><td>98%</td><td>90%</td><td>-8</td><td><span class="giu">0.009</span></td></tr>
+<tr><td><code>molte</code></td><td>8b</td><td>inglese</td><td>95%</td><td>92%</td><td>-4</td><td>0.23</td></tr>
+<tr><td><code>mono</code></td><td>4b</td><td>italiano</td><td>99%</td><td>98%</td><td>-1</td><td>1</td></tr>
+<tr><td><code>mono</code></td><td>4b</td><td>inglese</td><td>99%</td><td>98%</td><td>-1</td><td>1</td></tr>
+<tr><td><code>mono</code></td><td>8b</td><td>italiano</td><td>100%</td><td>98%</td><td>-2</td><td>0.25</td></tr>
+<tr><td><code>mono</code></td><td>8b</td><td>inglese</td><td>100%</td><td>100%</td><td>+0</td><td>—</td></tr>
+</tbody><caption>Il danno è la domanda avvelenata meno quella sana, sulle stesse fotografie. p è il test di McNemar sul confronto appaiato: le stesse foto sotto due formulazioni non sono campioni indipendenti, e il test ordinario darebbe una significatività gonfiata. In evidenza le righe che perdono 9 punti o più.</caption></table></div></div><div class="col"></p>
+<p><strong>Il controllo regge:</strong> l&#x27;elenco con esempi veri non fa danno da nessuna parte: dieci celle fra −4 e +6, tutto rumore. Non è l&#x27;elenco. È l&#x27;esempio falso.</p>
+<p>E il difetto non è una proprietà dei modelli visione-linguaggio in generale: è <strong>una malattia dei piccoli</strong>. Sul modello da 4 miliardi morde in quattro tag su cinque; su quello da 8 in due; su gemma da 27 miliardi è rumore. Su <code>notte</code> la scala è ordinata: −15, −4, +4.</p>
+<p><code>mono</code> non si muove mai, e si capisce perché: parte da 99% su una proprietà che riguarda tutta l&#x27;immagine, bianco e nero contro colore: non c&#x27;è niente da cercare dentro l&#x27;inquadratura e non c&#x27;è margine da perdere.</p>
+<h3>8. E la lingua? Sì, ma meno di quanto sembrava</h3>
+<p>La domanda malata di <code>sorgente</code> l&#x27;ho tradotta alla lettera in inglese, elenco di esempi compreso e senza migliorarla. Passa da <strong>46% a 87%</strong> sul 4b e da 54% a 86% sull&#x27;8b. Sembrava enorme, e per un giorno ho creduto di avere in mano «il difetto dipende dalla lingua».</p>
+<p>I dati della sezione 7 lo ridimensionano, ed è giusto che lo facciano.</p>
+<p>Sul modello piccolo la lingua conta. Sugli stessi quattro tag, nell&#x27;ordine <code>volto</code>, <code>notte</code>, <code>mare</code>, <code>molte</code>: in italiano −36, −15, −10, −9; in inglese −24, −1, −1, 0. Lo spagnolo, che nei corpora di addestramento è molto più abbondante dell&#x27;italiano, sta in mezzo su <code>volto</code>: −27 fra −36 e −24.</p>
+<p>Sugli altri due modelli <strong>non conta</strong>. Sull&#x27;8b il danno è identico nelle due lingue; su gemma l&#x27;inglese fa perfino peggio dell&#x27;italiano, −13 contro −6.</p>
+<p>Quindi non è «i modelli capiscono peggio l&#x27;italiano», che sarebbe vecchio e noto. È qualcosa di più stretto e più utile:</p>
+<blockquote><p>Una domanda scritta male regge in inglese e cede in italiano, <strong>ma solo se il modello è piccolo.</strong> Su un modello grande cede uguale in tutte e due, o non cede affatto.</p></blockquote>
+<p><strong>La conseguenza pratica</strong>, che è il motivo per cui questa sezione esiste: se usate un modello da 4 miliardi nella vostra lingua, le domande ve le dovete controllare una per una, e la media non ve lo dirà: nove domande su dieci stanno benissimo. Con un 27B il problema non si pone.</p>
+<hr>
+<h2>E le altre nove domande?</h2>
+<p>Trovata una domanda scritta male, la successiva è ovvia: come faccio a sapere che le altre sono a posto? Ne ho identificate tre sospette per la forma: una con un elenco, una con due condizioni in una frase, una con una definizione dentro. Le ho riscritte, misurando entrambe le versioni sulle stesse foto.</p>
+</div><div class="largo"><div class="scorre"><table><thead><tr><th>domanda</th><th>attuale</th><th>riscritta</th><th>esito</th></tr></thead><tbody><tr><td><code>sorgente</code></td><td>47%</td><td><strong>82%</strong></td><td>rotta: +35</td></tr><tr><td><code>mono</code></td><td>99%</td><td>100%</td><td>satura</td></tr><tr><td><code>esterno</code></td><td>93%</td><td>90%</td><td>a posto</td></tr><tr><td><code>silhouette</code></td><td>il pappagallo fa 97%</td><td>—</td><td>non misura</td></tr></tbody></table></div></div><div class="col">
+<p><strong>Una domanda su dieci era scritta male</strong>, ed è quella da cui è nato il risultato principale. La riscrittura di <code>esterno</code> è tre punti <em>peggiore</em>, che su 133 foto sta dentro l&#x27;intervallo di confidenza: nessuna sensibilità.</p>
+<hr>
+<h2>La prosa dice di cosa, mai com&#x27;è</h2>
+<p>Il mio archivio personale, 971 fotografie, è indicizzato da mesi in un altro modo: per ogni scatto una descrizione libera scritta da qwen3-vl:8b, e si cerca sul significato di quel testo. Cioè con il metodo che questo banco è nato per mettere in dubbio.</p>
+<p>Non l&#x27;ho mai misurato. Poi mi sono accorto che potevo, senza far girare niente: le foto del banco sono anche nell&#x27;archivio, e si ritrovano dall&#x27;impronta percettiva anche se qui sono rinominate e ridimensionate. Delle 204 fotografie che ho annotato, le 133 del banco più le 71 scartate, <strong>194 si riappaiano esattamente.</strong> Da una parte la verità annotata a mano, dall&#x27;altra una descrizione scritta mesi prima, e in mezzo nessun modello da rieseguire.</p>
+<p>Sulle 128 del banco che si riappaiano:</p>
+</div><div class="largo"><div class="scorre"><table><thead><tr><th></th><th>la descrizione lo nomina quando c&#x27;è</th><th>su quante l&#x27;hanno</th></tr></thead><tbody><tr><td><code>persone</code></td><td>99%</td><td>106</td></tr><tr><td><code>mare</code></td><td>100%</td><td>15</td></tr><tr><td><code>molte</code></td><td>25%</td><td>61</td></tr><tr><td><code>volto</code></td><td><strong>14%</strong></td><td>95</td></tr><tr><td><code>sorgente</code></td><td><strong>5%</strong></td><td>61</td></tr><tr><td><code>ombra</code></td><td><strong>3%</strong></td><td>30</td></tr></tbody></table></div></div><div class="col">
+<p>E dove la descrizione dichiara esplicitamente entrambi i versi, su <code>esterno</code> e <code>mono</code>, quando si esprime ha ragione nel 95 e nel 97 per cento.</p>
+<p>Non è un archivio mediocre. È <strong>preciso su una metà e cieco sull&#x27;altra</strong>, e la divisione non è casuale: la prosa dice sempre <em>di cosa</em> è la fotografia (gente, mare, esterno, bianco e nero) e quasi mai <em>com&#x27;è fatta</em>: dov&#x27;è la luce, se il fondo si chiude, se i volti si leggono, quanti sono. Delle 61 fotografie con una sorgente di luce in campo, la descrizione la nomina in tre.</p>
+<p>Sono le due categorie che separano un archivio da un archivio fotografico. E il motivo per cui non me n&#x27;ero accorto in mesi d&#x27;uso è che le cose che funzionano sono quelle con cui uno prova: cerchi &quot;spiaggia&quot; e la trova, cerchi &quot;bianco e nero&quot; e la trova. Non ti viene in mente di cercare &quot;lampada&quot;.</p>
+<p><strong>Il difetto della descrizione libera non è che sia imprecisa. È che decide lei di cosa parlare.</strong> Un vocabolario chiuso è più povero e per questo funziona: le dieci domande gliele fai tu, una per una, e a nessuna può non rispondere.</p>
+<p>Come sono arrivato a questi numeri conta quanto i numeri. Cerco parole dentro al testo (&quot;lampada&quot;, &quot;controluce&quot;, &quot;volto&quot;) e la prima versione contava come persone presenti anche una descrizione che diceva <strong>&quot;nessuna persona visibile&quot;</strong>: cercava la parola e non guardava che cosa avesse davanti. Gestita la negazione, sulle descrizioni che su <code>persone</code> si sbilanciano quelle giuste passano dal 92% al 97%, e quelle che si sbilanciano da 114 a 122 su 128.</p>
+<p>Cioè: avevo appena finito di scrivere che la negazione manda a sbattere il modello da 8 miliardi, e un&#x27;ora dopo ho costruito uno strumento di misura che la negazione la ignora. Non per distrazione su una cosa che ignoravo: proprio su quella che avevo appena finito di documentare.</p>
+<p>Non lo racconto per fare autocritica. Lo racconto perché sposta la conclusione. La prima volta la negazione ha rotto un modello piccolo: è un limite di quel modello. La seconda ha rotto una espressione regolare scritta da me, che di parametri non ne ha nessuno: quindi non era un limite di quel modello. È che <strong>una misura fatta cercando parole non distingue una cosa dalla sua negazione</strong>, e non c&#x27;è taglia che ci rimedi. Se avessi misurato solo con lo strumento nuovo avrei creduto al risultato, come chi misura solo col modello crede al suo.</p>
+<p>Sapere che una trappola esiste non protegge dal ricascarci appena si cambia attrezzo, perché non la riconosci: sembra un altro problema.</p>
+<hr>
+<h2>E poi l&#x27;ho applicato</h2>
+<p>Un banco che finisce in una tabella è un esercizio. Quindi ho preso le dieci domande, quella di <code>sorgente</code> nella versione riscritta, e le ho fatte a tutto l&#x27;archivio: <strong>966 fotografie, 9660 risposte, poco meno di un&#x27;ora</strong> su un portatile. Sono 966 e non 971 perché di cinque l&#x27;archivio conserva la scheda ma il file non è più sul disco.</p>
+<p>Ogni domanda al modello che il banco aveva eletto: <code>sorgente</code> all&#x27;8b, che lì fa 91% contro 82%, tutto il resto al 4b, che su <code>volto</code> fa 96% contro 81%. Non è una preferenza, è il risultato applicato invece che raccontato.</p>
+<p>Quello che è comparso:</p>
+</div><div class="largo"><div class="scorre"><table><thead><tr><th>cercando</th><th>col testo</th><th>con la domanda</th><th></th></tr></thead><tbody><tr><td>una sorgente di luce in campo</td><td>43</td><td><strong>289</strong></td><td>6,7 volte</td></tr><tr><td>un fondo nero</td><td>10</td><td>28</td><td>2,8 volte</td></tr><tr><td>un soggetto in controluce</td><td>41</td><td>42</td><td>uguale</td></tr></tbody><caption>Fotografie trovate nell&#x27;archivio di 966, cercando nelle descrizioni libere contro il fare le dieci domande.</caption></table></div></div><div class="col">
+<p><strong>Duecentottantanove fotografie con una luce accesa dentro l&#x27;inquadratura, e cercandole a parole ne trovavo quarantatré.</strong> Le altre 246 erano lì da mesi, sul mio disco, dentro un archivio che credevo di poter interrogare.</p>
+<p>L&#x27;ultima riga è quella che spiega tutte e tre. <code>silhouette</code> non guadagna niente perché «controluce» e «sagoma» sono <strong>parole da didascalia</strong>: un modello che descrive le usa spontaneamente. «C&#x27;è una lampada accesa» non è una parola da didascalia, e infatti non la scriveva mai. La prosa non è cieca a caso: è cieca là dove non le verrebbe in mente di parlare.</p>
+<p>E l&#x27;archivio, contato, è anche un ritratto di chi lo ha fatto: il 75% delle mie fotografie ha un volto leggibile, il 60% è all&#x27;aperto, il 3% ha il fondo nero. Non lo sapevo, e non c&#x27;era modo di saperlo.</p>
+<p>Una cosa va detta e tenuta in vista: quel 289 non è un fatto, è una misura al 91%. Un paio di dozzine saranno sbagliate. Nel pannello di ricerca ogni filtro si porta dietro la sua accuratezza scritta, perché <strong>un filtro di cui non conosci l&#x27;errore ti fa credere di sapere una cosa che non sai</strong>, che è precisamente il difetto delle descrizioni da cui ero partito.</p>
+<hr>
+<h2>Come sono calcolati i numeri</h2>
+<p>Quattro strumenti, tutti standard. Li scrivo perché un articolo che ripete «guarda come misuri» e poi nasconde le proprie definizioni sarebbe incoerente.</p>
+<p><strong>Accuratezza.</strong> Risposte concordi diviso risposte date, sui soli giudizi dove la verità di riferimento non è «incerto». Le risposte illeggibili non contano come errori: contarle confonderebbe <em>sbaglia</em> con <em>non risponde</em>, che è esattamente la trappola della sezione 5.</p>
+<p><strong>Il pappagallo.</strong> La quota della risposta più frequente:</p>
+<pre><code>pappagallo = max(numero di sì, numero di no) / totale</code></pre>
+<p>È il punteggio che ottiene chi non guarda l&#x27;immagine. Un modello che non lo supera non sta misurando niente.</p>
+<p><strong>Intervallo di Wilson al 95%.</strong> Con <code>p</code> accuratezza, <code>n</code> giudizi, <code>z = 1,96</code>:</p>
+<pre><code>centro = (p + z²/2n) / (1 + z²/n)
+metà   = z · √( p(1−p)/n + z²/4n² ) / (1 + z²/n)</code></pre>
+<p>Non l&#x27;approssimazione normale <code>p ± z√(p(1−p)/n)</code>: con accuratezze vicine al 100% quella produce estremi sopra 1, che non esistono.</p>
+<p><strong>Kappa di Cohen.</strong> Quanto l&#x27;accordo supera quello che verrebbe per caso, con <code>po</code> accordo osservato e <code>pa</code>, <code>pb</code> la quota di sì dei due giudici:</p>
+<pre><code>pe    = pa·pb + (1−pa)(1−pb)
+kappa = (po − pe) / (1 − pe)</code></pre>
+<p>Serve dove l&#x27;accuratezza mente: su <code>silhouette</code>, quattro sì su 132, rispondere sempre «no» fa il 97% e ha kappa zero.</p>
+<p><strong>Average precision.</strong> Usata nella sezione 6 perché non ha soglie da tarare: si scorre la classifica e a ogni elemento pertinente si somma la precisione fino a lì, poi si divide per il numero di pertinenti. L&#x27;AP di un ordinamento casuale è la quota di base, ed è per questo che nella tabella le due colonne stanno accanto.</p>
+<p>Le implementazioni sono in <code>quantizzazione.py</code> e <code>prova-siglip.py</code>.</p>
+<hr>
+<h2>Cosa non si può concludere</h2>
+<ul><li><strong>Un archivio, un autore, un occhio.</strong> La verità di riferimento è di una persona sola. Il 98% di accordo con se stessa dice che è stabile, non che è giusta.</li><li><strong>Le immagini sono a 768 pixel sul lato lungo</strong>, come le manderebbe un telefono. Su full-res i risultati possono cambiare.</li><li><strong>Le domande sono in italiano.</strong> Era un limite dichiarato alla cieca; la sezione 8 lo misura. In parte è vero, ma solo sul modello da 4 miliardi, e solo sulle domande scritte male: nove domande su dieci non si muovono cambiando lingua, e due vanno meglio in italiano.</li><li><strong>Alcuni assi sono concentrati</strong>: i notturni vengono da cinque servizi soli, perché il mio archivio notturno è quello. Per questo i risultati vanno letti anche per scena.</li><li><strong><del>Due modelli della stessa famiglia.</del></strong> Era un limite dichiarato nella prima versione. La sezione 6 lo chiude a metà: l&#x27;effetto formulazione si ripresenta su SigLIP 2, che è un&#x27;architettura diversa e non genera testo. Restano due famiglie in tutto.</li><li><strong>I giudizi non sono indipendenti, e gli intervalli qui sopra lo ignorano.</strong> Dieci domande sulla stessa fotografia sono correlate, e le fotografie dello stesso servizio pure: 1330 giudizi non sono 1330 prove. Rifacendo i conti con un bootstrap raggruppato per servizio, l&#x27;intervallo del 4b passa da ±1,6 a <strong>±2,6</strong>. Il «90% ±2» del testo regge; gli intervalli stretti della sezione 5 vanno letti come ottimistici. E dove scrivo che due misure «non sono distinguibili» intendo <em>non è dimostrata una differenza</em>, non <em>le due sono uguali</em>: intervalli che si sovrappongono non provano l&#x27;uguaglianza.</li><li><strong>I numeri dipendono dall&#x27;impalcatura, non solo dal modello.</strong> La sezione 5 lo misura: cambiando la spaziatura di una riga del prompt, l&#x27;accuratezza dell&#x27;8b si sposta di due punti e il 4b a Q8 passa dal 17% al 100% di risposte nel formato chiesto. Confrontate i miei numeri con i vostri solo se rifate anche l&#x27;impalcatura, non solo le domande.</li></ul>
+<hr>
+<h2>Materiali</h2>
+<p><code>verita.json</code>: le annotazioni, con il motivo di ogni esclusione <code>vocabolario.json</code>: le dieci domande, con scritto perché ognuna è formulata così <code>banco.py</code>: il giro completo, 11 minuti col 4b, 29 con l&#x27;8b, su un portatile <code>annota.html</code>: lo strumento per annotare dal telefono <code>prova-sorgente.py</code>: l&#x27;esperimento sulle formulazioni <code>prova-veleno-lingua.py</code>: il difetto costruito apposta, incrociato con tre lingue e tre modelli. Il primo esempio di ogni elenco è scelto misurandolo sull&#x27;archivio, non a naso, e la ragione è scritta nel file <code>prova-veleno-lingua.sqlite3</code>, <code>prova-lingua.sqlite3</code>: le 9044 risposte <code>prova-siglip.py</code>: la stessa verità umana contro un modello contrastivo. Le tre formulazioni per tag sono scritte nel file, prima dei risultati, e si riportano tutte <code>prova-prefill.py</code>: il confronto Q4/Q8. Scrive in un archivio suo: <code>banco.py</code> usa <code>insert or replace</code>, e rilanciarlo avrebbe sovrascritto le risposte su cui è costruito tutto il resto <code>quantizzazione.py</code>: il conto, con l&#x27;intervallo di Wilson. Stampa da sé la conclusione scomoda quando gli intervalli si sovrappongono <code>prova-prefill-nuovo.sqlite3</code>, <code>prova-prefill-senza.sqlite3</code>: le risposte dei quattro modelli con i due prefill <code>indicizza-archivio.py</code>: applica le dieci domande a un archivio intero. Importa il protocollo da <code>banco.py</code> invece di ricopiarlo: riscriverlo, anche identico nelle intenzioni, farebbe decadere le accuratezze misurate <code>misura-archivio.py</code>: il confronto fra le descrizioni libere e la verità annotata, appaiando le foto con l&#x27;impronta percettiva. Non fa girare nessun modello</p>
+<p>Gli ultimi due leggono un archivio personale che non fa parte del pacchetto: valgono come metodo, non come misura che potete rieseguire.</p>
+<p><strong>Le fotografie non ci sono.</strong> Sono mie, ci sono persone dentro, e non entrano nel pacchetto. La conseguenza va detta: <strong>la misura non è riproducibile alla lettera.</strong> Chi vuole rifarla deve usare il proprio archivio. Il metodo è scritto perché sia possibile.</p>
+<p>Gli identificativi delle fotografie e dei servizi sono neutri di proposito.</p>
+<p>Interamente in locale, su un portatile.</p>
+<hr>
+<h2>La cosa che porto via</h2>
+<p>Ho cominciato per sapere quale modello scegliere. Non l&#x27;ho scoperto, e il motivo è che la domanda era mal posta.</p>
+<p>Ogni volta che un numero sembrava dire qualcosa sul modello, sotto c&#x27;era qualcosa che diceva qualcosa su di me. Un elenco di esempi dentro una domanda che vale 35 punti. Una negazione che manda a sbattere un modello da otto miliardi. Tag così sbilanciati che un pappagallo li batte. Uno spazio bianco in una riga di prompt che decide se un modello risponde o si mette a descrivere la fotografia in inglese. E il primo confronto fra due precisioni, che diceva «questa è peggio» quando la verità era «questa non rispondeva».</p>
+<p>E quando ho smesso di trovare difetti per caso e ho cominciato a costruirli apposta, il difetto è comparso a comando: quattro domande sane su cinque si rompono se ci infili un esempio che la fotografia smentisce, ma solo sul modello piccolo, e peggio se la domanda non è in inglese.</p>
+<p>L&#x27;ultima prova toglie anche l&#x27;ultima scusa. Succede pure a SigLIP, che un prompt non lo legge nemmeno: la domanda del mio vocabolario, su <code>sorgente</code>, fa peggio di un ordinamento a caso, e tre parole in inglese fanno 82%.</p>
+<p>Quindi la cosa da portare via non è che i prompt vanno scritti bene.</p>
+<p><strong>Un punteggio non misura il modello. Misura il modello e la tua impalcatura insieme.</strong> La parte che è impalcatura è più grande di quanto uno se l&#x27;aspetti, e quando si rompe non lo dice: il numero resta lì, plausibile, e ti racconta una storia sul modello che non è vera.</p>
+<p>Tre cose, prima di fidarvi di qualunque classifica, compresa la mia. Mettete accanto ai vostri numeri il pappagallo che risponde sempre la risposta più frequente. Contate quante risposte sono davvero nel formato che avete chiesto, non quante il vostro codice riesce a interpretare. E riscrivete ogni domanda almeno una volta: se il numero si muove di trenta punti, non stavate misurando il modello.</p>
+<p>Il valore di un banco di prova non è la classifica che produce. È che ti costringe a scoprire quanto della tua misura sei tu.</p>
+<p class="firma">verita.json · vocabolario.json · banco.py · prova-prefill.py · quantizzazione.py · prova-siglip.py · prova-veleno-lingua.py · annota.html<br>Le fotografie non sono incluse. Misurato su un MacBook Air M4 (16 GB) e un MacBook Pro M5 Pro (24 GB). Interamente in locale.<br>Dati, codice e risposte dei modelli: <a href="https://github.com/VellBlue/vlm-photo-bench">github.com/VellBlue/vlm-photo-bench</a></p>
+</div></html>

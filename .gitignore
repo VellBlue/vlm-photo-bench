@@ -1,0 +1,6 @@
+mappa-privata.json
+verita.prima-*
+foto/
+*.prima-*
+__pycache__/
+.DS_Store

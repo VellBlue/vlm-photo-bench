@@ -1,0 +1,172 @@
+{
+ "tag": [
+  {
+   "id": "esterno",
+   "domanda": "Il punto di ripresa e' all'aperto?",
+   "pappagallo": 78.94736842105263,
+   "qwen3-vl:4b": {
+    "acc": 93.23308270676692,
+    "kappa": 0.8089385474860333,
+    "n": 133
+   },
+   "qwen3-vl:8b": {
+    "acc": 90.97744360902256,
+    "kappa": 0.76,
+    "n": 133
+   }
+  },
+  {
+   "id": "notte",
+   "domanda": "La scena e' notturna, cioe' senza luce diurna?",
+   "pappagallo": 60.150375939849624,
+   "qwen3-vl:4b": {
+    "acc": 96.2406015037594,
+    "kappa": 0.921829081932526,
+    "n": 133
+   },
+   "qwen3-vl:8b": {
+    "acc": 93.18181818181819,
+    "kappa": 0.8603010348071495,
+    "n": 132
+   }
+  },
+  {
+   "id": "persone",
+   "domanda": "C'e' almeno una persona, anche piccola o parziale?",
+   "pappagallo": 82.70676691729324,
+   "qwen3-vl:4b": {
+    "acc": 96.99248120300751,
+    "kappa": 0.8870967741935485,
+    "n": 133
+   },
+   "qwen3-vl:8b": {
+    "acc": 98.49624060150376,
+    "kappa": 0.9455587392550143,
+    "n": 133
+   }
+  },
+  {
+   "id": "molte",
+   "domanda": "Ci sono piu' di cinque persone?",
+   "pappagallo": 52.67175572519084,
+   "qwen3-vl:4b": {
+    "acc": 96.92307692307692,
+    "kappa": 0.9381541389153187,
+    "n": 130
+   },
+   "qwen3-vl:8b": {
+    "acc": 97.70992366412214,
+    "kappa": 0.9540297110773189,
+    "n": 131
+   }
+  },
+  {
+   "id": "mono",
+   "domanda": "L'immagine e' monocromatica, cioe' in bianco e nero o virata in un solo colore?",
+   "pappagallo": 78.19548872180451,
+   "qwen3-vl:4b": {
+    "acc": 99.24812030075188,
+    "kappa": 0.978221712788603,
+    "n": 133
+   },
+   "qwen3-vl:8b": {
+    "acc": 100.0,
+    "kappa": 1.0,
+    "n": 133
+   }
+  },
+  {
+   "id": "silhouette",
+   "domanda": "Il soggetto principale \u00e8 scuro e privo di dettaglio interno, con la luce che gli sta dietro?",
+   "pappagallo": 96.96969696969697,
+   "qwen3-vl:4b": {
+    "acc": 96.21212121212122,
+    "kappa": 0.5985401459854011,
+    "n": 132
+   },
+   "qwen3-vl:8b": {
+    "acc": 91.47286821705427,
+    "kappa": 0.39124839124839117,
+    "n": 129
+   }
+  },
+  {
+   "id": "volto",
+   "domanda": "Si distinguono i tratti di almeno un volto?",
+   "pappagallo": 74.61538461538461,
+   "qwen3-vl:4b": {
+    "acc": 96.15384615384616,
+    "kappa": 0.9014255383682136,
+    "n": 130
+   },
+   "qwen3-vl:8b": {
+    "acc": 80.76923076923077,
+    "kappa": 0.593851537115721,
+    "n": 130
+   }
+  },
+  {
+   "id": "sorgente",
+   "domanda": "Si vede dentro l'inquadratura una sorgente di luce: sole, lampada, finestra o porta illuminata?",
+   "pappagallo": 50.79365079365079,
+   "qwen3-vl:4b": {
+    "acc": 48.41269841269841,
+    "kappa": -0.04331210191082789,
+    "n": 126
+   },
+   "qwen3-vl:8b": {
+    "acc": 70.63492063492063,
+    "kappa": 0.41299420800805864,
+    "n": 126
+   }
+  },
+  {
+   "id": "mare",
+   "domanda": "Si vede il mare?",
+   "pappagallo": 87.96992481203007,
+   "qwen3-vl:4b": {
+    "acc": 99.24812030075188,
+    "kappa": 0.9634916277793025,
+    "n": 133
+   },
+   "qwen3-vl:8b": {
+    "acc": 100.0,
+    "kappa": 1.0,
+    "n": 133
+   }
+  },
+  {
+   "id": "ombra",
+   "domanda": "Il fondo della scena \u00e8 nero, senza dettaglio leggibile?",
+   "pappagallo": 75.0,
+   "qwen3-vl:4b": {
+    "acc": 79.03225806451613,
+    "kappa": 0.2876712328767121,
+    "n": 124
+   },
+   "qwen3-vl:8b": {
+    "acc": 77.41935483870968,
+    "kappa": 0.13846153846153797,
+    "n": 124
+   }
+  }
+ ],
+ "totale": {
+  "qwen3-vl:4b": {
+   "ok": 1182,
+   "n": 1307,
+   "wilson": [
+    90.31760969441311,
+    1.5964996839302126
+   ]
+  },
+  "qwen3-vl:8b": {
+   "ok": 1177,
+   "n": 1304,
+   "wilson": [
+    90.14247596956695,
+    1.6112537437709618
+   ]
+  }
+ }
+}

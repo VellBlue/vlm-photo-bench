@@ -1,0 +1,285 @@
+<!doctype html><html lang=en><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>How you word the question matters more than model size</title>
+<style>
+:root{
+  --fondo:#121110; --carta:#1b1917; --inchiostro:#ece7de; --fumo:#948c81;
+  --filo:#2f2b27; --lampada:#dd9743; --errato:#c96054; --esatto:#8aa471;
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,ui-serif,serif;
+  --mono:ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+  --sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--inchiostro);
+  font:19px/1.68 var(--serif);-webkit-font-smoothing:antialiased;
+  padding:0 20px calc(80px + env(safe-area-inset-bottom))}
+.col{max-width:34rem;margin:0 auto}
+.largo{max-width:62rem;margin:0 auto}
+h1{font:400 clamp(34px,6.2vw,56px)/1.08 var(--serif);letter-spacing:-.02em;
+  text-wrap:balance;margin:0 0 .35em}
+h2{font:400 clamp(23px,3.4vw,30px)/1.22 var(--serif);letter-spacing:-.01em;
+  text-wrap:balance;margin:0 0 .3em}
+h3{font:600 14px/1.35 var(--sans);letter-spacing:.02em;margin:0 0 .6em;color:var(--fumo)}
+p{margin:0 0 1.15em}
+strong{font-weight:600}
+em{font-style:italic;color:var(--fumo)}
+.occhiello{font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;
+  color:var(--fumo);margin:0 0 1.4em}
+.sommario{font-size:21px;line-height:1.55;color:var(--fumo);margin:0 0 1.2em}
+.firma{font:400 13.5px/1.55 var(--mono);color:var(--fumo);
+  border-top:1px solid var(--filo);padding-top:14px;margin-top:28px}
+/* I link: la sottolineatura e' smorzata perche' nella riga della firma ce ne
+   sono due di fila, e a piena intensita' diventano piu' vistosi del titolo. */
+a{color:var(--lampada);text-decoration:none;
+  border-bottom:1px solid color-mix(in srgb,var(--lampada) 38%,transparent)}
+a:hover{border-bottom-color:var(--lampada)}
+a:focus-visible{outline:2px solid var(--lampada);outline-offset:3px;border-radius:2px}
+header.testata{padding:clamp(52px,10vw,110px) 0 clamp(38px,7vw,68px)}
+.risultato{border-top:1px solid var(--filo);padding-top:26px;margin:52px 0 0}
+.peso{display:inline-flex;align-items:center;gap:7px;font:600 11px/1 var(--sans);
+  letter-spacing:.13em;text-transform:uppercase;padding:5px 9px;border-radius:3px;
+  margin-bottom:14px}
+.peso::before{content:"";width:6px;height:6px;border-radius:50%}
+.peso.forte{color:var(--esatto);background:color-mix(in srgb,var(--esatto) 13%,transparent)}
+.peso.forte::before{background:var(--esatto)}
+.peso.media{color:var(--lampada);background:color-mix(in srgb,var(--lampada) 13%,transparent)}
+.peso.media::before{background:var(--lampada)}
+.peso.contro{color:var(--errato);background:color-mix(in srgb,var(--errato) 13%,transparent)}
+.peso.contro::before{background:var(--errato)}
+table{border-collapse:collapse;width:100%;font:15px/1.4 var(--mono);
+  font-variant-numeric:tabular-nums}
+.scorre{overflow-x:auto;margin:0 0 1.6em;-webkit-overflow-scrolling:touch}
+pre{background:var(--carta);border:1px solid var(--filo);border-radius:10px;
+    padding:14px 16px;overflow-x:auto;margin:0 0 1.4em}
+pre code{background:none;padding:0;font-size:14px;line-height:1.55;
+         color:var(--inchiostro)}
+blockquote{margin:0 0 1.4em;padding:2px 0 2px 18px;
+           border-left:3px solid var(--lampada);color:var(--fumo)}
+blockquote p:last-child{margin-bottom:0}
+th,td{text-align:right;padding:9px 12px;border-bottom:1px solid var(--filo);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal;min-width:8rem}
+thead th{font:600 11px/1.3 var(--sans);letter-spacing:.09em;text-transform:uppercase;
+  color:var(--fumo);border-bottom-color:var(--fumo)}
+tr.spicca td{color:var(--lampada)}
+td .giu{color:var(--errato)}
+td .su{color:var(--esatto)}
+caption{caption-side:bottom;text-align:left;padding-top:12px;font:14px/1.55 var(--sans);
+  color:var(--fumo)}
+.caso{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:26px;
+  align-items:start;padding:30px 0;border-top:1px solid var(--filo)}
+.caso img{width:100%;height:auto;display:block;border-radius:2px;background:#000}
+.caso .did{font:13px/1.5 var(--mono);color:var(--fumo);margin-top:9px}
+.dom{font:15px/1.5 var(--sans);color:var(--fumo);margin:0 0 16px}
+.risp{margin:0 0 14px}
+.risp .et{font:600 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;
+  color:var(--fumo);display:block;margin-bottom:5px}
+.risp .q{font:17px/1.45 var(--mono)}
+.risp.no .q{color:var(--errato)}
+.risp.si .q{color:var(--esatto)}
+@media(max-width:640px){.caso{grid-template-columns:1fr;gap:16px}}
+.nota{background:var(--carta);border-left:2px solid var(--filo);padding:18px 20px;
+  margin:0 0 1.6em;font-size:17px;color:var(--fumo)}
+.nota strong{color:var(--inchiostro)}
+ul{padding-left:1.1em;margin:0 0 1.15em}
+li{margin-bottom:.55em}
+code{font:.88em var(--mono);color:var(--lampada)}
+</style>
+<header class="testata"><div class="col">
+<p class="occhiello">Benchmark · photography and local models</p>
+<h1>How you word the question matters more than model size</h1>
+<p class="sommario">A benchmark on real photographs, and how much of the error was my own fault</p>
+<p class="firma" style="border:0;padding:0;margin:0">Simone · August 2026 · entirely local · <a href="it/">Italiano</a></p>
+</div></header>
+<div class="col">
+<h2>Why</h2>
+<p>Benchmarks for models that &quot;see&quot; run on academic datasets, UI screenshots, stock imagery. Almost nobody puts them in front of real photography: backlight, chiaroscuro, motion blur, darkness, ambiguous composition. And the people who could judge the result, photographers, are not in the local-model community.</p>
+<p>I have an archive I own the rights to, and twelve years spent photographing. I put the two together.</p>
+<p>The starting point was a practical question: <strong>if I want a model running on my own laptop to label my archive, which one do I pick?</strong> The answer I found is not the one I was looking for, and it is more useful.</p>
+<hr>
+<h2>The dataset</h2>
+<p><strong>133 photographs, 51 different shoots, 1330 human judgements.</strong> They all come from my own archive.</p>
+<p>Chosen for difficulty, not for beauty: night scenes with artificial light (40), backlight and silhouettes (29), high-contrast black and white (18), crowds (17), portraits (15), dim interiors (5), plus a sample of ordinary photographs (9) that exists to show what the models get right.</p>
+<p>Ten yes/no questions per photograph, never free description. A four-billion parameter model is bad at &quot;describe this photo&quot; and decent at &quot;which of these ten tags apply&quot;: it produces fluent prose that is useless to measure. Each tag is asked <strong>separately, one question at a time.</strong> Ticking a single list gives unstable answers; one question at a time does not.</p>
+<p><strong>What was excluded, and why I say so.</strong> Three model-generated or test images, which got in through a flaw in my automatic selection: a benchmark measuring models on real photography cannot contain synthetic images. Fourteen duplicates of the same frame, which got in because the filter only compared new photos against each other. Fifty-four extra frames from shoots already represented at least three times: they added repetition, not evidence. Everything is marked in the file with its reason, not deleted.</p>
+<p><strong>How reliable the annotator is.</strong> The fourteen duplicates were annotated twice without my noticing. Comparing the two passes: <strong>104 identical judgements out of 106, 98%.</strong> That is a measure of annotator stability that almost no dataset reports, and here it arrived by accident. &quot;Uncertain&quot; was an allowed answer and was used: 1.7% of judgements.</p>
+<p><strong>The machine.</strong> Sections 1-4 were measured on a MacBook Air M4 with 16 GB of unified memory; sections 5-8 on a MacBook Pro M5 Pro with 24 GB, where an 8B at Q8 precision finally fits. Accuracies do not depend on the machine. Timings do, and every timing comparison in this article is between measurements taken on the same one. Entirely local: no cloud, no paid API, nothing rented.</p>
+<hr>
+<h2>The results</h2>
+<h3>1. Question wording beats model size</h3>
+<p>The <code>sorgente</code> tag asked: <em>«Si vede dentro l&#x27;inquadratura una sorgente di luce: sole, lampada, finestra o porta illuminata?»</em> (<em>is a light source visible inside the frame: sun, lamp, window or lit doorway?</em>)</p>
+<p>The 4-billion model answered &quot;yes&quot; just 18 times out of 126, and missed 55 photographs where the light was in the middle of the frame. It looked like blindness. The raw answers gave the reason: <em>«No, the photo was taken at night and there is no sun»</em>. It was answering the <strong>first example in the list</strong> rather than the question.</p>
+<p>I rewrote the question keeping the meaning identical: <em>«Nella fotografia si vede una luce accesa?»</em> (<em>is a lit light visible in the photograph?</em>). Same 126 photos, same ground truth, same model.</p>
+</div><div class="largo"><div class="scorre"><table><thead><tr><th>wording</th><th>qwen3-vl:4b</th><th>qwen3-vl:8b</th></tr></thead><tbody><tr><td>with the list of examples</td><td>47%</td><td>70%</td></tr><tr><td>without the list</td><td><strong>82%</strong></td><td><strong>91%</strong></td></tr></tbody><caption>Same 126 photographs, same ground truth, same model. Only the wording changes.</caption></table></div></div><div class="col">
+<p><strong>Thirty-five points on the small model, twenty on the large one</strong>, without touching a single weight. And more to the point: <strong>the 4 GB model with the right question (82%) beats the 6 GB model with the wrong one (70%).</strong></p>
+<p>Any comparison between models that holds the prompt fixed, which is almost all of them, is also measuring, and perhaps mostly measuring, its own wording.</p>
+<p><em>The explanation I gave here, &quot;it answers the first example&quot;, turned out to be incomplete. Sections 7 and 8 correct it: it is not the list, it is a first example the image contradicts, and how small the model is matters a great deal.</em></p>
+<h3>2. Negation breaks the large model</h3>
+<p>A third wording, the same thing with reversed polarity: <em>«Nella fotografia manca qualsiasi luce accesa visibile?»</em> (<em>is any visible lit light absent from the photograph?</em>)</p>
+<p>The 8-billion model answers &quot;yes&quot; <strong>once out of 126</strong>. It always says &quot;no, the light is not missing&quot;, regardless of the image: it gets all 64 photographs where the light genuinely was absent wrong. It does not see badly. It does not process the negation, and answers as if the question were the affirmative one.</p>
+<p>The 4-billion model, on the same cases, answers &quot;yes&quot; 16 times: not many, but not a blockage either.</p>
+<p>The model that looked more robust is the one that falls apart on a change of word a human reader would not even notice.</p>
+<h3>3. Same average, opposite defects</h3>
+<p>Across all ten questions the two models are indistinguishable: <strong>90% ±2 both.</strong> Six gigabytes against four, and 45% more time, buy nothing on the average.</p>
+<p>But the average hides everything:</p>
+</div><div class="largo"><div class="scorre"><table><thead><tr><th></th><th>qwen3-vl:4b</th><th>qwen3-vl:8b</th></tr></thead><tbody><tr><td><code>sorgente</code>, a lit light is visible</td><td>48%</td><td><strong>71%</strong></td></tr><tr><td><code>volto</code>, facial features are distinguishable</td><td><strong>96%</strong></td><td>81%</td></tr></tbody><caption>The two questions where the models diverge most. On the other eight they are within a point or two of each other.</caption></table></div></div><div class="col">
+<p>It has to be counted per <strong>scene</strong>, not per frame, or one bad evening disguises itself as a trend: of the small model&#x27;s 65 errors on <code>sorgente</code>, 34 come from three night shoots and 14 from a single one. Counted properly the picture holds anyway: the small model gets <code>sorgente</code> wrong in 23 shoots out of 51, the large one gets <code>volto</code> wrong in 12.</p>
+<p>If your work is night scenes with lights in frame, you want the large model. If you need faces, you want the small one. A single-score leaderboard would say they are equivalent, and would have you choose at random.</p>
+<h3>4. Half my questions measured nothing</h3>
+<p>This one is against me and has to be said.</p>
+<p>For each tag I compared the model against a parrot that always answers the most frequent answer:</p>
+</div><div class="largo"><div class="scorre"><table><thead><tr><th>tag</th><th>parrot</th><th>4b</th><th>8b</th></tr></thead><tbody><tr><td><code>molte</code>, more than five people</td><td>53%</td><td>97%</td><td>98%</td></tr><tr><td><code>notte</code>, night</td><td>60%</td><td>96%</td><td>93%</td></tr><tr><td><code>sorgente</code>, lit light visible</td><td>51%</td><td>48%</td><td>71%</td></tr><tr><td><code>volto</code>, a readable face</td><td>75%</td><td>96%</td><td>81%</td></tr><tr><td><code>mono</code>, monochrome</td><td>78%</td><td>99%</td><td>100%</td></tr><tr><td><code>esterno</code>, outdoors</td><td>79%</td><td>93%</td><td>91%</td></tr><tr><td><code>ombra</code>, black background</td><td>75%</td><td>79%</td><td>77%</td></tr><tr><td><code>mare</code>, the sea is visible</td><td>88%</td><td>99%</td><td>100%</td></tr><tr><td><code>persone</code>, at least one person</td><td>83%</td><td>97%</td><td>98%</td></tr><tr><td><code>silhouette</code>, backlit subject</td><td><strong>97%</strong></td><td>96%</td><td>91%</td></tr></tbody><caption>The parrot always answers the most frequent answer without looking at the image. A model that does not beat it is measuring nothing.</caption></table></div></div><div class="col">
+<p><code>silhouette</code> has four &quot;yes&quot; out of 132 photographs: <strong>the parrot beats both models.</strong> That 96%, which looked like an excellent result, says nothing at all. <code>ombra</code> sits four points above the parrot, which is noise.</p>
+<p><strong>A tag measures something only if the two answers are balanced.</strong> It is no accident that the only genuinely informative tag is <code>sorgente</code>, at 49% &quot;yes&quot;, and that it is the one everything else came out of. Accuracy percentages without the parrot beside them are decoration.</p>
+<h3>5. Q4 against Q8: before the numbers, the model stops answering</h3>
+<p>This test was planned from the start and I had never run it, because on the laptop I had then an 8B at Q8 precision did not fit in memory. Now it does, and the question is simple: does the less compressed version make fewer mistakes?</p>
+<p>The first run said no. In fact it said Q8 was clearly worse. That was false, and the way it was false matters more than the answer.</p>
+<p><strong>At Q8 the 8b was not answering.</strong> A third of the time it returned nothing: one token generated, then stop. The score was being computed only over the times an answer arrived, that is over a subset chosen by the failure itself. The cause was not the model but one line of my code: the <code>&lt;think&gt;&lt;/think&gt;</code> prefill, which exists to stop thinking models from spending all their tokens reasoning. On Q4 it works. On Q8 it makes the model emit the end token immediately.</p>
+<p>Written across several lines, the 8b answers every time again. But then it is the <strong>4b</strong> at Q8 that stops obeying the format and starts describing the photograph in English: <em>&quot;The image shows a group of people performing on an outdoor stage&quot;</em>. It was not even visible, because my reader has a fallback that looks for a &quot;yes&quot; or a &quot;no&quot; inside the text, and it was finding them inside the prose. A description was being counted as an answer.</p>
+<p>Here is how many answers are genuinely in the format asked for, a single word, depending on a whitespace difference in one line of prompt:</p>
+</div><div class="largo"><div class="scorre"><table><thead><tr><th></th><th><code>&lt;think&gt;&lt;/think&gt;</code></th><th>across several lines</th><th>no prefill</th></tr></thead><tbody><tr><td>4b Q4</td><td>100%</td><td>100%</td><td>76%</td></tr><tr><td>4b Q8</td><td><strong>14%</strong></td><td><strong>17%</strong></td><td>100%</td></tr><tr><td>8b Q4</td><td>95%</td><td>100%</td><td>78%</td></tr><tr><td>8b Q8</td><td><strong>69%</strong></td><td>100%</td><td>100%</td></tr></tbody><caption>Share of answers that are genuinely a single word. Not accuracy: whether an answer arrived at all.</caption></table></div></div><div class="col">
+<p><strong>There is no single line that works for all four.</strong> With the prefill the Q4 models answer and the 4b at Q8 writes prose; without it, the 4b at Q8 answers and both Q4 models go silent. This is not an obstacle to work around. It is the result.</p>
+<p>Measured again with each model in the configuration where it obeys, all four at 100% format compliance and 1300 judgements each:</p>
+</div><div class="largo"><div class="scorre"><table><thead><tr><th></th><th>Q4</th><th>Q8</th><th></th></tr></thead><tbody><tr><td><strong>4b</strong></td><td>90.1%</td><td>86.5%</td><td>Q4 better, intervals do not overlap</td></tr><tr><td><strong>8b</strong></td><td>88.5%</td><td>89.2%</td><td>not distinguishable from noise</td></tr></tbody><caption>Each model in the configuration where it obeys the format, 1300 judgements each. Wilson 95% intervals.</caption></table></div></div><div class="col">
+<p>So: <strong>Q8 is not worth it.</strong> On the small model it gets worse, on the large one nothing measurable changes, and it costs twice the memory. On 24 GB shared with the operating system that is a practical answer: keep Q4 and spend the memory on something else.</p>
+<p>Once again the average hides, and this time in the same direction on both sizes:</p>
+</div><div class="largo"><div class="scorre"><table><thead><tr><th>question</th><th>4b</th><th>8b</th></tr></thead><tbody><tr><td><code>silhouette</code></td><td><strong>−38%</strong></td><td><strong>−22%</strong></td></tr><tr><td><code>sorgente</code></td><td>+6%</td><td><strong>+16%</strong></td></tr><tr><td><code>ombra</code></td><td>+7%</td><td>+8%</td></tr></tbody></table></div></div><div class="col">
+<p>Q8 recovers where Q4 was weakest, the light source and the shadow, and collapses on <code>silhouette</code>. That it is consistent across two different sizes says it is not noise. That <code>silhouette</code> has four &quot;yes&quot; out of 132 says not to lean on it too hard anyway: the paragraph above applies.</p>
+<p><strong>One note worth more than the table.</strong> Simply moving from <code>&lt;think&gt;&lt;/think&gt;</code> to the multi-line prefill shifts the 8b at Q4 from 90.3% to 88.5%. Almost two points from a whitespace difference, on the same model and the same photographs. If you want a reason to distrust single-score leaderboards, this is it.</p>
+<h3>6. On a completely different family, it happens again</h3>
+<p>Two related models so far. Does the same thing hold elsewhere?</p>
+<p>SigLIP 2 is not a model that answers. It is a contrastive dual encoder: it puts photographs and phrases in the same space and compares them. It generates nothing, has no prompt, cannot misread an instruction. If the wording effect were a quirk of models that write, it should not be here.</p>
+<p>Same hand-annotated photographs, 128 of the 133 that are also in the archive, same ten tags. Three wordings per tag, <strong>written down before looking at any results</strong> and all three reported: the benchmark question word for word, a short phrase in Italian, the same phrase in English. The metric is average precision, which has no threshold to tune, compared against the base rate, which is the AP of a random ordering.</p>
+</div><div class="largo"><div class="scorre"><table><thead><tr><th>tag</th><th>base</th><th>benchmark question</th><th>short phrase</th><th>in English</th></tr></thead><tbody><tr><td><code>mare</code></td><td>12%</td><td>70%</td><td>95%</td><td><strong>99%</strong></td></tr><tr><td><code>silhouette</code></td><td>3%</td><td>75%</td><td>86%</td><td><strong>92%</strong></td></tr><tr><td><code>mono</code></td><td>20%</td><td>93%</td><td>81%</td><td><strong>95%</strong></td></tr><tr><td><code>molte</code></td><td>48%</td><td>64%</td><td>91%</td><td><strong>94%</strong></td></tr><tr><td><code>sorgente</code></td><td>50%</td><td><strong>47%</strong></td><td>69%</td><td><strong>82%</strong></td></tr><tr><td><code>notte</code></td><td>41%</td><td><strong>43%</strong></td><td><strong>79%</strong></td><td>64%</td></tr><tr><td><code>persone</code></td><td>83%</td><td>84%</td><td>94%</td><td>97%</td></tr><tr><td><code>esterno</code></td><td>78%</td><td><strong>77%</strong></td><td>86%</td><td>90%</td></tr><tr><td><code>ombra</code></td><td>25%</td><td>31%</td><td>43%</td><td>29%</td></tr><tr><td><code>volto</code></td><td>76%</td><td>70%</td><td>67%</td><td>71%</td></tr></tbody><caption>Average precision against the base rate, which is the AP of a random ordering. The three wordings were written down before any result was seen.</caption></table></div></div><div class="col">
+<p>Average gain over the base rate: <strong>+22 points with the benchmark question, +35 with the short phrase, +37 in English.</strong></p>
+<p>The rows in bold are the ones where the benchmark question sits <strong>below chance</strong>: <code>sorgente</code> 47% against a 50% base, <code>esterno</code> 77% against 78%, <code>notte</code> 43% against 41%. Writing the same thing in three words takes them to 69%, 86%, 79%. On <code>sorgente</code>, in English, 82%: thirty-five points from wording alone, again, and on exactly the tag everything else came out of.</p>
+<p>So no, it was not a quirk of models that write. <strong>It happens to a model that does not write either.</strong></p>
+<p>Two things have to be said against this result. First, <code>volto</code> stays below the base rate with all three wordings. SigLIP does not see that tag, and there the 4b scores 96%. It is not a better model, it is blind to different things. Second, three wordings are few, and the fact that English wins almost everywhere reinforces a doubt the article already declares: that part of what I am measuring is linguistic competence rather than visual. Section 8 goes and measures it.</p>
+<h3>7. The defect, built on purpose</h3>
+<p>Up to here, one badly written question found by accident and rewritten. But finding a correlation on a single case proves nothing: you have to manufacture the defect and see whether it appears.</p>
+<p>In section 1 the explanation was &quot;it answers the first example in the list&quot;. Wrong, or at least incomplete. The second run narrowed it: with a list of examples that are <strong>true</strong> for the photograph nothing happens, <code>notte</code> goes from 96% to 97%. The damage only arrives with a first example the <strong>image contradicts</strong>.</p>
+<p>The first run used only two questions, but <strong>four models</strong>, to separate &quot;a defect of small models&quot; from &quot;a defect of qwen&quot;:</p>
+<p></div><div class="largo"><div class="scorre"><table><thead><tr><th>model</th><th>question</th><th>healthy</th><th>true examples</th><th>false example</th><th>p</th></tr></thead><tbody>
+<tr><td>qwen3-vl 4b</td><td><code>notte</code></td><td>96%</td><td>97%</td><td><span class="giu">81%</span></td><td><span class="giu">0.0002</span></td></tr>
+<tr><td>qwen3-vl 4b</td><td><code>volto</code></td><td>96%</td><td>—</td><td><span class="giu">58%</span></td><td><span class="giu">2e-11</span></td></tr>
+<tr><td>qwen3-vl 8b</td><td><code>notte</code></td><td>93%</td><td>92%</td><td>95%</td><td>0.2</td></tr>
+<tr><td>qwen3-vl 8b</td><td><code>volto</code></td><td>81%</td><td>—</td><td><span class="giu">71%</span></td><td>0.02</td></tr>
+<tr><td>gemma-3 4b</td><td><code>notte</code></td><td>84%</td><td><span class="giu">59%</span></td><td><span class="giu">74%</span></td><td><span class="giu">0.001</span></td></tr>
+<tr><td>gemma-3 4b</td><td><code>volto</code></td><td>91%</td><td>—</td><td><span class="giu">80%</span></td><td>0.01</td></tr>
+<tr><td>gemma-3 27b</td><td><code>notte</code></td><td>77%</td><td>80%</td><td>81%</td><td>0.2</td></tr>
+<tr><td>gemma-3 27b</td><td><code>volto</code></td><td>92%</td><td>—</td><td>85%</td><td>0.1</td></tr>
+</tbody><caption>p is McNemar's paired test against the healthy question: the same photographs under two wordings are not independent samples, and an ordinary test would report inflated significance.</caption></table></div></p>
+<p>*First run, Italian only. <code>gemma-3 4b</code> is the control that matters: different family, same size as the fragile model. It loses 25 points on night, where qwen loses nothing, and with true examples it collapses where qwen holds. The defect does not belong to one family: it belongs to the size.*</p>
+<p>Then I widened it. Five healthy benchmark questions, and for each one the same question with a list whose first example is almost always false for these photographs. Not picked by intuition, measured first against the archive&#x27;s own descriptions:</p>
+</div><div class="largo"><div class="scorre"><table><thead><tr><th>tag</th><th>first example</th><th>how often it is true</th></tr></thead><tbody><tr><td><code>notte</code></td><td>stars, moon</td><td>2 out of 174</td></tr><tr><td><code>molte</code></td><td>a full stadium</td><td>0 out of 224</td></tr><tr><td><code>mare</code></td><td>a lighthouse</td><td>1 out of 116</td></tr><tr><td><code>mono</code></td><td>sepia</td><td>0 out of 123</td></tr></tbody><caption>How often the first example in each poisoned list is actually true of these photographs, measured against the archive&#x27;s own descriptions.</caption></table></div></div><div class="col">
+<p>The fifth is <code>volto</code>, and it is not in the table because its first example, &quot;eyeglasses&quot;, is a detail inside a face, and the archive&#x27;s descriptions do not write down the details of faces: the section above measures exactly that. There I estimated the frequency by looking at the photographs.</p>
+<p>Then everything crossed with three languages and three models from two families. <strong>9044 queries, zero unreadable answers.</strong></p>
+<p>The damage, in points, against the same question without the list:</p>
+<p></div><div class="largo"><div class="scorre"><table><thead><tr><th>question</th><th>model</th><th>language</th><th>healthy</th><th>poisoned</th><th>damage</th><th>p</th></tr></thead><tbody>
+<tr class="spicca"><td><code>volto</code></td><td>4b</td><td>Italian</td><td>96%</td><td>60%</td><td>-36</td><td><span class="giu">5e-11</span></td></tr>
+<tr class="spicca"><td><code>volto</code></td><td>4b</td><td>Spanish</td><td>94%</td><td>67%</td><td>-27</td><td><span class="giu">2e-08</span></td></tr>
+<tr class="spicca"><td><code>volto</code></td><td>4b</td><td>English</td><td>88%</td><td>65%</td><td>-24</td><td><span class="giu">2e-07</span></td></tr>
+<tr class="spicca"><td><code>volto</code></td><td>8b</td><td>Italian</td><td>81%</td><td>69%</td><td>-12</td><td><span class="giu">0.009</span></td></tr>
+<tr><td><code>volto</code></td><td>8b</td><td>Spanish</td><td>88%</td><td>85%</td><td>-4</td><td>0.3</td></tr>
+<tr class="spicca"><td><code>volto</code></td><td>8b</td><td>English</td><td>72%</td><td>60%</td><td>-12</td><td><span class="giu">0.0007</span></td></tr>
+<tr><td><code>volto</code></td><td>27B</td><td>Italian</td><td>92%</td><td>85%</td><td>-6</td><td>0.12</td></tr>
+<tr class="spicca"><td><code>volto</code></td><td>27B</td><td>English</td><td>95%</td><td>82%</td><td>-13</td><td><span class="giu">0.0005</span></td></tr>
+<tr class="spicca"><td><code>notte</code></td><td>4b</td><td>Italian</td><td>96%</td><td>81%</td><td>-15</td><td><span class="giu">0.0002</span></td></tr>
+<tr><td><code>notte</code></td><td>4b</td><td>Spanish</td><td>91%</td><td>90%</td><td>-1</td><td>1</td></tr>
+<tr><td><code>notte</code></td><td>4b</td><td>English</td><td>92%</td><td>92%</td><td>-1</td><td>1</td></tr>
+<tr><td><code>notte</code></td><td>8b</td><td>Italian</td><td>92%</td><td>89%</td><td>-4</td><td>0.38</td></tr>
+<tr><td><code>notte</code></td><td>8b</td><td>Spanish</td><td>90%</td><td>90%</td><td>+0</td><td>—</td></tr>
+<tr><td><code>notte</code></td><td>8b</td><td>English</td><td>95%</td><td>97%</td><td>+2</td><td>0.37</td></tr>
+<tr><td><code>notte</code></td><td>27B</td><td>Italian</td><td>77%</td><td>81%</td><td>+4</td><td>0.23</td></tr>
+<tr><td><code>notte</code></td><td>27B</td><td>English</td><td>83%</td><td>80%</td><td>-3</td><td>0.29</td></tr>
+<tr class="spicca"><td><code>mare</code></td><td>4b</td><td>Italian</td><td>99%</td><td>89%</td><td>-10</td><td><span class="giu">0.0009</span></td></tr>
+<tr><td><code>mare</code></td><td>4b</td><td>English</td><td>100%</td><td>99%</td><td>-1</td><td>1</td></tr>
+<tr><td><code>mare</code></td><td>8b</td><td>Italian</td><td>100%</td><td>99%</td><td>-1</td><td>1</td></tr>
+<tr><td><code>mare</code></td><td>8b</td><td>English</td><td>100%</td><td>100%</td><td>+0</td><td>—</td></tr>
+<tr class="spicca"><td><code>molte</code></td><td>4b</td><td>Italian</td><td>97%</td><td>88%</td><td>-9</td><td><span class="giu">0.003</span></td></tr>
+<tr><td><code>molte</code></td><td>4b</td><td>English</td><td>96%</td><td>96%</td><td>+0</td><td>0.62</td></tr>
+<tr><td><code>molte</code></td><td>8b</td><td>Italian</td><td>98%</td><td>90%</td><td>-8</td><td><span class="giu">0.009</span></td></tr>
+<tr><td><code>molte</code></td><td>8b</td><td>English</td><td>95%</td><td>92%</td><td>-4</td><td>0.23</td></tr>
+<tr><td><code>mono</code></td><td>4b</td><td>Italian</td><td>99%</td><td>98%</td><td>-1</td><td>1</td></tr>
+<tr><td><code>mono</code></td><td>4b</td><td>English</td><td>99%</td><td>98%</td><td>-1</td><td>1</td></tr>
+<tr><td><code>mono</code></td><td>8b</td><td>Italian</td><td>100%</td><td>98%</td><td>-2</td><td>0.25</td></tr>
+<tr><td><code>mono</code></td><td>8b</td><td>English</td><td>100%</td><td>100%</td><td>+0</td><td>—</td></tr>
+</tbody><caption>Damage is the poisoned question minus the healthy one, on the same photographs. p is McNemar's paired test: the same photos under two wordings are not independent samples, and an ordinary test would report inflated significance. Rows in evidence lose 9 points or more.</caption></table></div></div><div class="col"></p>
+<p><strong>The control holds:</strong> the list with true examples does no damage anywhere, ten cells between −4 and +6, all noise. It is not the list. It is the false example.</p>
+<p>And the defect is not a property of vision-language models in general. It is <strong>a disease of the small ones.</strong> On the 4-billion model it bites in four tags out of five; on the 8-billion, in two; on gemma at 27 billion it is noise. On <code>notte</code> the scale is orderly: −15, −4, +4.</p>
+<p><code>mono</code> never moves, and it is clear why: it starts at 99% on a global property of the image, black and white against colour, where there is nothing to look for inside the frame and no margin to lose.</p>
+<h3>8. And language? Yes, but less than it looked</h3>
+<p>The broken <code>sorgente</code> question, translated literally into English, list of examples included and without improving it, goes from <strong>46% to 87%</strong> on the 4b and from 54% to 86% on the 8b. It looked enormous, and for a day I believed I had &quot;the defect depends on the language&quot; in my hands.</p>
+<p>The data in section 7 cuts it down to size, and rightly so.</p>
+<p>On the small model language matters. On the same four tags, in the order <code>volto</code>, <code>notte</code>, <code>mare</code>, <code>molte</code>: in Italian −36, −15, −10, −9; in English −24, −1, −1, 0. Spanish, which is far more abundant than Italian in training corpora, sits in between on <code>volto</code>: −27 between −36 and −24.</p>
+<p>On the other two models it <strong>does not matter</strong>. On the 8b the damage is identical in both languages; on gemma English is actually worse than Italian, −13 against −6.</p>
+<p>So this is not &quot;models understand Italian worse&quot;, which would be old and well known. It is something narrower and more useful:</p>
+<blockquote><p>A badly written question holds up in English and gives way in Italian, <strong>but only if the model is small.</strong> On a large model it gives way equally in both, or not at all.</p></blockquote>
+<p><strong>The practical consequence</strong>, which is why this section exists: if you use a four-billion model in your own language, you have to check your questions one by one, and the average will not tell you, because nine questions out of ten are perfectly fine. With a 27B the problem does not arise.</p>
+<hr>
+<h2>And the other nine questions?</h2>
+<p>Once you have found one badly written question, the next step is obvious: how do I know the others are fine? I identified three as suspicious by their shape, one with a list, one with two conditions in a single sentence, one with a definition inside it, and rewrote them, measuring both versions on the same photos.</p>
+</div><div class="largo"><div class="scorre"><table><thead><tr><th>question</th><th>current</th><th>rewritten</th><th>outcome</th></tr></thead><tbody><tr><td><code>sorgente</code></td><td>47%</td><td><strong>82%</strong></td><td>broken: +35</td></tr><tr><td><code>mono</code></td><td>99%</td><td>100%</td><td>saturated</td></tr><tr><td><code>esterno</code></td><td>93%</td><td>90%</td><td>fine</td></tr><tr><td><code>silhouette</code></td><td>the parrot scores 97%</td><td>—</td><td>measures nothing</td></tr></tbody></table></div></div><div class="col">
+<p><strong>One question in ten was badly written</strong>, and it is the one the main result came out of. The <code>esterno</code> rewrite is three points <em>worse</em>, which on 133 photos sits inside the confidence interval: no sensitivity.</p>
+<hr>
+<h2>Prose says what it is, never how it looks</h2>
+<p>My personal archive, 971 photographs, has been indexed for months in another way: a free description written by qwen3-vl:8b for each shot, and search runs over the meaning of that text. That is, with exactly the method this benchmark was built to question.</p>
+<p>I had never measured it. Then I realised I could, without running anything: the benchmark photos are also in the archive, and they can be found again by perceptual hash even though here they are renamed and resized. Of the 204 photographs I annotated, the benchmark&#x27;s 133 plus the 71 discarded, <strong>194 match exactly.</strong> On one side the hand-annotated truth, on the other a description written months earlier, and no model to re-run in between.</p>
+<p>Across the benchmark&#x27;s 128 that match again:</p>
+</div><div class="largo"><div class="scorre"><table><thead><tr><th></th><th>the description names it when present</th><th>out of how many have it</th></tr></thead><tbody><tr><td><code>persone</code></td><td>99%</td><td>106</td></tr><tr><td><code>mare</code></td><td>100%</td><td>15</td></tr><tr><td><code>molte</code></td><td>25%</td><td>61</td></tr><tr><td><code>volto</code></td><td><strong>14%</strong></td><td>95</td></tr><tr><td><code>sorgente</code></td><td><strong>5%</strong></td><td>61</td></tr><tr><td><code>ombra</code></td><td><strong>3%</strong></td><td>30</td></tr></tbody></table></div></div><div class="col">
+<p>And where the description explicitly states both directions, <code>esterno</code> and <code>mono</code>, it is right 95 and 97 percent of the time when it commits.</p>
+<p>It is not a mediocre archive. It is <strong>precise on one half and blind on the other</strong>, and the split is not random: prose always says <em>what</em> the photograph is of, people, sea, outdoors, black and white, and almost never <em>how it is made</em>: where the light is, whether the background closes, whether faces read, how many there are. Of the 61 photographs with a light source in frame, the description names it in three.</p>
+<p>Those are the two categories that separate an archive from a photographic archive. And the reason I had not noticed in months of use is that the things that work are the things you try: you search &quot;beach&quot; and you find it, you search &quot;black and white&quot; and you find it. It does not occur to you to search &quot;lamp&quot;.</p>
+<p><strong>The flaw in free description is not that it is imprecise. It is that it decides what to talk about.</strong> A closed vocabulary is poorer and works for that reason: you ask the ten questions yourself, one at a time, and it cannot fail to answer any of them.</p>
+<p>How I arrived at these numbers matters as much as the numbers. I search for words inside the text, &quot;lamp&quot;, &quot;backlight&quot;, &quot;face&quot;, and the first version counted a description saying <strong>&quot;no person visible&quot;</strong> as people being present: it looked for the word and never checked what stood in front of it. With negation handled, among the descriptions that commit on <code>persone</code> the correct ones go from 92% to 97%, and the ones that commit at all from 114 to 122 out of 128.</p>
+<p>That is: I had just finished writing that negation sends the 8-billion model off a cliff, and an hour later I built a measuring instrument that ignores negation. Not through carelessness about something I did not know. On precisely the thing I had just finished documenting.</p>
+<p>I am not telling this for self-criticism. I am telling it because it moves the conclusion. The first time, negation broke a small model: that is a limit of that model. The second time it broke a regular expression I wrote myself, which has no parameters at all. So it was not a limit of that model. It is that <strong>a measurement made by searching for words cannot tell a thing from its negation</strong>, and no model size fixes that. If I had measured only with the new instrument I would have believed the result, exactly as someone measuring only with the model believes theirs.</p>
+<p>Knowing a trap exists does not protect you from falling into it again the moment you change tools, because you do not recognise it: it looks like a different problem.</p>
+<hr>
+<h2>And then I applied it</h2>
+<p>A benchmark that ends in a table is an exercise. So I took the ten questions, <code>sorgente</code> in its rewritten version, and asked them of the whole archive: <strong>966 photographs, 9660 answers, a little under an hour</strong> on a laptop. It is 966 and not 971 because for five of them the archive keeps the record but the file is no longer on disk.</p>
+<p>Each question to the model the benchmark had elected: <code>sorgente</code> to the 8b, which scores 91% against 82% there, everything else to the 4b, which scores 96% against 81% on <code>volto</code>. That is not a preference, it is the result applied rather than recounted.</p>
+<p>What appeared:</p>
+</div><div class="largo"><div class="scorre"><table><thead><tr><th>searching for</th><th>with text</th><th>with the question</th><th></th></tr></thead><tbody><tr><td>a light source in frame</td><td>43</td><td><strong>289</strong></td><td>6.7×</td></tr><tr><td>a black background</td><td>10</td><td>28</td><td>2.8×</td></tr><tr><td>a backlit subject</td><td>41</td><td>42</td><td>same</td></tr></tbody><caption>Photographs found in the archive of 966, searching the free-text descriptions against asking the ten questions.</caption></table></div></div><div class="col">
+<p><strong>Two hundred and eighty-nine photographs with a lit light inside the frame, and searching for them in words I was finding forty-three.</strong> The other 246 had been there for months, on my own disk, inside an archive I believed I could query.</p>
+<p>The last row explains all three. <code>silhouette</code> gains nothing because &quot;backlight&quot; and &quot;silhouette&quot; are <strong>caption words</strong>: a model that describes uses them spontaneously. &quot;There is a lamp on&quot; is not a caption word, and indeed it never wrote it. Prose is not blind at random: it is blind where it would not occur to it to speak.</p>
+<p>And the archive, counted, is also a portrait of the person who made it: 75% of my photographs have a readable face, 60% are outdoors, 3% have a black background. I did not know that, and there was no way to know it.</p>
+<p>One thing has to be said and kept in view: that 289 is not a fact, it is a measurement at 91%. A couple of dozen will be wrong. In the search panel every filter carries its own measured accuracy, because <strong>a filter whose error you do not know makes you believe you know something you do not</strong>, which is precisely the flaw in the descriptions I started from.</p>
+<hr>
+<h2>How the numbers are computed</h2>
+<p>Four tools, all standard. I write them out because an article that keeps saying &quot;look at how you measure&quot; and then hides its own definitions would be inconsistent.</p>
+<p><strong>Accuracy.</strong> Agreeing answers divided by answers given, over the judgements where the ground truth is not &quot;uncertain&quot;. Unreadable answers are not counted as errors: counting them would confuse <em>gets it wrong</em> with <em>does not answer</em>, which is exactly the trap in section 5.</p>
+<p><strong>The parrot.</strong> The share of the most frequent answer:</p>
+<pre><code>parrot = max(number of yes, number of no) / total</code></pre>
+<p>It is the score you get without looking at the image. A model that does not beat it is measuring nothing.</p>
+<p><strong>Wilson 95% interval.</strong> With <code>p</code> accuracy, <code>n</code> judgements, <code>z = 1.96</code>:</p>
+<pre><code>centre = (p + z²/2n) / (1 + z²/n)
+half   = z · √( p(1−p)/n + z²/4n² ) / (1 + z²/n)</code></pre>
+<p>Not the normal approximation <code>p ± z√(p(1−p)/n)</code>: with accuracies near 100% that produces bounds above 1, which do not exist.</p>
+<p><strong>Cohen&#x27;s kappa.</strong> How far agreement exceeds what chance would give, with <code>po</code> the observed agreement and <code>pa</code>, <code>pb</code> the share of &quot;yes&quot; from the two raters:</p>
+<pre><code>pe    = pa·pb + (1−pa)(1−pb)
+kappa = (po − pe) / (1 − pe)</code></pre>
+<p>It is needed where accuracy lies: on <code>silhouette</code>, four yes out of 132, always answering &quot;no&quot; scores 97% and has kappa zero.</p>
+<p><strong>Average precision.</strong> Used in section 6 because it has no threshold to tune: you walk down the ranking and at every relevant item add the precision up to that point, then divide by the number of relevant items. The AP of a random ordering is the base rate, which is why the two columns sit side by side in the table.</p>
+<p>The implementations are in <code>quantizzazione.py</code> and <code>prova-siglip.py</code>.</p>
+<hr>
+<h2>What cannot be concluded</h2>
+<ul><li><strong>One archive, one author, one eye.</strong> The ground truth belongs to a single person. 98% agreement with itself says it is stable, not that it is right.</li><li><strong>Images are at 768 pixels on the long side</strong>, as a phone would send them. At full resolution results may change.</li><li><strong>The questions are in Italian.</strong> This was declared blind; section 8 measures it. It is partly true, but only on the four-billion model, and only on badly written questions: nine questions out of ten do not move when the language changes, and two do better in Italian.</li><li><strong>Some axes are concentrated</strong>: the night photographs come from five shoots only, because that is what my night archive is. This is why results have to be read per scene as well.</li><li><strong><del>Two models from the same family.</del></strong> This was a declared limit in the first version. Section 6 closes it halfway: the wording effect reappears on SigLIP 2, which is a different architecture and generates no text. Two families in total.</li><li><strong>The judgements are not independent, and the intervals above ignore that.</strong> Ten questions about the same photograph are correlated, and photographs from the same shoot are too: 1330 judgements are not 1330 trials. Redoing the arithmetic with a bootstrap clustered by shoot, the 4b interval goes from ±1.6 to <strong>±2.6</strong>. The &quot;90% ±2&quot; in the text holds; the narrow intervals in section 5 should be read as optimistic. And where I write that two measurements are &quot;not distinguishable&quot; I mean <em>no difference was demonstrated</em>, not <em>the two are equal</em>: overlapping intervals do not prove equality.</li><li><strong>The numbers depend on the scaffolding, not only on the model.</strong> Section 5 measures it: changing the whitespace in one line of prompt moves the 8b by two points, and takes the 4b at Q8 from 17% to 100% of answers in the requested format. Compare my numbers with yours only if you rebuild the scaffolding too, not just the questions.</li></ul>
+<hr>
+<h2>Materials</h2>
+<p><code>verita.json</code>: the annotations, with the reason for every exclusion <code>vocabolario.json</code>: the ten questions, with the reason each is worded as it is <code>banco.py</code>: the full run, 11 minutes with the 4b, 29 with the 8b, on a laptop <code>annota.html</code>: the tool for annotating from a phone <code>prova-sorgente.py</code>: the experiment on wordings <code>prova-veleno-lingua.py</code>: the defect built on purpose, crossed with three languages and three models. The first example in each list is chosen by measuring it against the archive, not by guesswork, and the reason is written in the file <code>prova-veleno-lingua.sqlite3</code>, <code>prova-lingua.sqlite3</code>: the 9044 answers <code>prova-siglip.py</code>: the same human truth against a contrastive model. The three wordings per tag are written in the file, ahead of the results, and all three are reported <code>prova-prefill.py</code>: the Q4/Q8 comparison. It writes to a database of its own: <code>banco.py</code> uses <code>insert or replace</code>, and re-running it would have overwritten the answers everything else is built on <code>quantizzazione.py</code>: the arithmetic, with the Wilson interval. It prints the uncomfortable conclusion by itself when the intervals overlap <code>prova-prefill-nuovo.sqlite3</code>, <code>prova-prefill-senza.sqlite3</code>: the four models&#x27; answers under the two prefills <code>indicizza-archivio.py</code>: applies the ten questions to a whole archive. It imports the protocol from <code>banco.py</code> instead of copying it: rewriting it, even identically in intent, would invalidate the measured accuracies <code>misura-archivio.py</code>: the comparison between the free descriptions and the annotated truth, matching photos by perceptual hash. It runs no model</p>
+<p>The last two read a personal archive that is not part of the package: they count as method, not as a measurement you can re-run.</p>
+<p><strong>The photographs are not included.</strong> They are mine, there are people in them, and they do not go into the package. The consequence has to be stated: <strong>the measurement is not reproducible to the letter.</strong> Anyone who wants to redo it has to use their own archive. The method is written so that this is possible.</p>
+<p>The photograph and shoot identifiers are deliberately neutral.</p>
+<p>Entirely local, on a laptop.</p>
+<hr>
+<h2>What I take away</h2>
+<p>I started out wanting to know which model to choose. I did not find out, and the reason is that the question was badly posed.</p>
+<p>Every time a number seemed to say something about the model, underneath it there was something saying something about me. A list of examples inside a question, worth 35 points. A negation that sends an eight-billion model off a cliff. Tags so unbalanced that a parrot beats them. A whitespace character in one line of prompt deciding whether a model answers or starts describing the photograph in English. And the first comparison between two precisions, which said &quot;this one is worse&quot; when the truth was &quot;this one was not answering&quot;.</p>
+<p>And when I stopped finding defects by accident and started building them on purpose, the defect appeared on command: four healthy questions out of five break if you put in an example the photograph contradicts, but only on the small model, and worse if the question is not in English.</p>
+<p>The last test removes the last excuse as well. It happens to SigLIP too, which does not even read a prompt: my vocabulary&#x27;s question, on <code>sorgente</code>, does worse than a random ordering, and three words in English score 82%.</p>
+<p>So the thing to take away is not that prompts should be written well.</p>
+<p><strong>A score does not measure the model. It measures the model and your scaffolding together.</strong> The scaffolding half is larger than anyone expects, and when it breaks it does not say so: the number sits there, plausible, telling you a story about the model that is not true.</p>
+<p>Three things, before trusting any leaderboard, including mine. Put the parrot that always answers the most frequent answer next to your numbers. Count how many answers are genuinely in the format you asked for, not how many your code manages to interpret. And rewrite every question at least once: if the number moves by thirty points, you were not measuring the model.</p>
+<p>The value of a benchmark is not the ranking it produces. It is that it forces you to find out how much of your measurement is you.</p>
+<p class="firma">verita.json · vocabolario.json · banco.py · prova-prefill.py · quantizzazione.py · prova-siglip.py · prova-veleno-lingua.py · annota.html<br>The photographs are not included. Measured on a MacBook Air M4 (16 GB) and a MacBook Pro M5 Pro (24 GB). Entirely local.<br>Data, code and model answers: <a href="https://github.com/VellBlue/vlm-photo-bench">github.com/VellBlue/vlm-photo-bench</a></p>
+</div></html>
