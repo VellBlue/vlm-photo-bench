@@ -7,10 +7,10 @@ fotografie annotate a mano, dieci domande, 1330 giudizi umani.
 
 ## Cosa c'è qui
 
-- `dati/verita.json` — la verità di riferimento, annotata a mano una foto per volta
-- `dati/vocabolario.json` — le dieci domande, con scritto perché ognuna è formulata così
-- `dati/*.sqlite3` — tutte le risposte dei modelli, comprese quelle illeggibili
-- `codice/` — il protocollo di interrogazione e gli script delle singole prove
+- `data/verita.json` — la verità di riferimento, annotata a mano una foto per volta
+- `data/vocabolario.json` — le dieci domande, con scritto perché ognuna è formulata così
+- `data/*.sqlite3` — tutte le risposte dei modelli, comprese quelle illeggibili
+- `code/` — il protocollo di interrogazione e gli script delle singole prove
 
 ## Cosa non c'è, e perché
 
@@ -27,7 +27,7 @@ Gli identificativi delle fotografie (`c01`, `c02`…) e dei servizi (`s01`,
 
 ```bash
 ollama pull qwen3-vl:4b
-python3 codice/banco.py qwen3-vl:4b
+python3 code/banco.py qwen3-vl:4b
 ```
 
 Le domande sono in italiano ed è una scelta, non una dimenticanza: la sezione 8
