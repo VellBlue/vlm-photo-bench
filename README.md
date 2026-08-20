@@ -1,41 +1,50 @@
-# Conta più come scrivi la domanda che quanto è grande il modello
+# How you word the question matters more than model size
 
-Un banco di prova per modelli visione-linguaggio su fotografia vera: 133
-fotografie annotate a mano, dieci domande, 1330 giudizi umani.
+A benchmark for vision-language models on real photography: 133 hand-annotated
+photographs, ten questions, 1330 human judgements.
 
 **[Read the article](https://VellBlue.github.io/vlm-photo-bench/)** · **[Leggilo in italiano](https://VellBlue.github.io/vlm-photo-bench/it/)**
 
-## Cosa c'è qui
+## The finding
 
-- `data/verita.json` — la verità di riferimento, annotata a mano una foto per volta
-- `data/vocabolario.json` — le dieci domande, con scritto perché ognuna è formulata così
-- `data/*.sqlite3` — tutte le risposte dei modelli, comprese quelle illeggibili
-- `code/` — il protocollo di interrogazione e gli script delle singole prove
+Rewriting one question, without touching a single weight, was worth 35 points.
+That is more than the gap between a 4-billion and an 8-billion model. So this is
+not a leaderboard: it is a measurement of how much a score is measuring you
+rather than the model.
 
-## Cosa non c'è, e perché
+## What is here
 
-**Le fotografie.** Sono mie, ci sono persone dentro, e non entrano nel
-pacchetto. La conseguenza va detta: **la misura non è riproducibile alla
-lettera** — chi vuole rifarla deve usare il proprio archivio. Il metodo è
-scritto perché sia possibile: le domande, il protocollo, il modo di annotare e
-il confronto col pappagallo sono tutti qui.
+- `data/verita.json`: the ground truth, annotated by hand one photograph at a time
+- `data/vocabolario.json`: the ten questions, each with the reason it is worded that way
+- `data/*.sqlite3`: every answer the models gave, including the unreadable ones
+- `code/`: the querying protocol and the script for each individual test
 
-Gli identificativi delle fotografie (`c01`, `c02`…) e dei servizi (`s01`,
-`s02`…) sono neutri di proposito.
+File names are in Italian, and so are the ten questions. That is the language
+they were written in, and section 8 of the article measures what changes when
+they are translated.
 
-## Come rifarla sul proprio archivio
+## What is not here, and why
+
+**The photographs.** They are mine, there are people in them, and they do not go
+into the package. The consequence has to be stated: **the measurement is not
+reproducible to the letter.** Anyone who wants to redo it has to use their own
+archive. The method is written so that this is possible: the questions, the
+protocol, the way of annotating and the comparison against the parrot are all
+here.
+
+Photograph identifiers (`c01`, `c02`…) and shoot identifiers (`s01`, `s02`…) are
+deliberately neutral.
+
+## Redoing it on your own archive
 
 ```bash
 ollama pull qwen3-vl:4b
 python3 code/banco.py qwen3-vl:4b
 ```
 
-Le domande sono in italiano ed è una scelta, non una dimenticanza: la sezione 8
-misura quanto cambia traducendole.
+## Licence
 
-## Licenza
+Data and code: CC BY 4.0. The photographs are not included.
 
-Dati e codice: CC BY 4.0. Le fotografie non sono incluse.
-
-Misurato su un MacBook Air M4 (16 GB) e un MacBook Pro M5 Pro (24 GB).
-Interamente in locale: niente cloud, niente API a pagamento.
+Measured on a MacBook Air M4 (16 GB) and a MacBook Pro M5 Pro (24 GB).
+Entirely local: no cloud, no paid API.
